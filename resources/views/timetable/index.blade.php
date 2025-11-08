@@ -93,7 +93,9 @@
                                     <div class="text-sm text-gray-900 dark:text-gray-100">{{ $entry->subject->subject_name }}</div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <div class="text-sm text-gray-900 dark:text-gray-100">{{ $entry->teacher->user->name }}</div>
+                                    <div class="text-sm text-gray-900 dark:text-gray-100">
+                                        {{ $entry->teacher->first_name }} {{ $entry->teacher->last_name }}
+                                    </div>
                                 </td>
                                 <td class="px-6 py-4">
                                     <div class="text-sm text-gray-900 dark:text-gray-100">

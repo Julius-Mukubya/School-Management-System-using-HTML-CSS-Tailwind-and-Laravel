@@ -41,7 +41,9 @@
 
                 <div>
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Teacher</h3>
-                    <p class="text-lg text-gray-800 dark:text-gray-100">{{ $timetable->teacher->user->name }}</p>
+                    <p class="text-lg text-gray-800 dark:text-gray-100">
+                        {{ $timetable->teacher->first_name }} {{ $timetable->teacher->last_name }}
+                    </p>
                 </div>
 
                 <div>

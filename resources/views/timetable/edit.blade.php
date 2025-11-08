@@ -88,7 +88,7 @@
                         <option value="">Select Teacher</option>
                         @foreach($teachers as $teacher)
                             <option value="{{ $teacher->id }}" {{ old('teacher_id', $timetable->teacher_id) == $teacher->id ? 'selected' : '' }}>
-                                {{ $teacher->user->name }}
+                                {{ $teacher->first_name }} {{ $teacher->last_name }}
                             </option>
                         @endforeach
                     </select>

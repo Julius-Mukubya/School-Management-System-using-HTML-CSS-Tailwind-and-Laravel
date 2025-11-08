@@ -132,15 +132,6 @@
                 </a>
             </li>
 
-            <!-- Timetable -->
-            <li>
-                <a href="#" onclick="alert('Timetable module coming soon!'); return false;" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                    <span class="material-symbols-outlined">schedule</span> 
-                    Timetable
-                </a>
-            </li>
-
             <!-- Divider -->
             <li class="my-4 border-t border-gray-200 dark:border-gray-700"></li>
 
