@@ -137,8 +137,8 @@
 
             <!-- Reports -->
             <li>
-                <a href="#" onclick="alert('Reports module coming soon!'); return false;" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <a href="{{ route('reports.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('reports.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
                     <span class="material-symbols-outlined">bar_chart</span> 
                     Reports
                 </a>

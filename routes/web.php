@@ -13,6 +13,7 @@ use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\TimetableController;
+use App\Http\Controllers\ReportController;
 
 
 /*
@@ -68,8 +69,12 @@ Route::middleware(['auth'])->group(function () {
     // Timetable Management Routes
     Route::resource('timetable', TimetableController::class);
     
-    // Reports (TODO) - Commented out until ReportController is created
-    // Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    // Reports Routes
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/attendance', [ReportController::class, 'attendance'])->name('reports.attendance');
+    Route::get('/reports/academic', [ReportController::class, 'academic'])->name('reports.academic');
+    Route::get('/reports/financial', [ReportController::class, 'financial'])->name('reports.financial');
+    Route::get('/reports/students', [ReportController::class, 'students'])->name('reports.students');
     
     // Settings (TODO) - Commented out until SettingController is created
     // Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
