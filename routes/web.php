@@ -64,8 +64,8 @@ Route::middleware(['auth'])->group(function () {
     // Events (TODO) - Commented out until EventController is created
     // Route::resource('events', EventController::class);
     
-    // Timetable (TODO) - Commented out until TimetableController is created
-    // Route::resource('timetable', TimetableController::class);
+    // Timetable Management Routes
+    Route::resource('timetable', TimetableController::class);
     
     // Reports (TODO) - Commented out until ReportController is created
     // Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');

@@ -54,6 +54,15 @@
                 </a>
             </li>
 
+            <!-- Timetable -->
+            <li>
+                <a href="{{ route('timetable.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('timetable.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">schedule</span> 
+                    Timetable
+                </a>
+            </li>
+
             <!-- Attendance -->
             @can('attendance.view')
             <li>

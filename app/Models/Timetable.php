@@ -16,10 +16,7 @@ class Timetable extends Model
         'day_of_week', 'start_time', 'end_time', 'room'
     ];
 
-    protected $casts = [
-        'start_time' => 'datetime',
-        'end_time' => 'datetime'
-    ];
+    // No casts needed - start_time and end_time are stored as TIME type
 
     public function class()
     {
