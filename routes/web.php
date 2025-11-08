@@ -15,6 +15,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\AuditLogController;
 
 
 /*
@@ -81,8 +82,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     
-    // Audit (TODO) - Commented out until AuditController is created
-    // Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
+    // Audit Logs Routes
+    Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
+    Route::get('/audit/{auditLog}', [AuditLogController::class, 'show'])->name('audit.show');
 });
 
 Route::middleware(['auth'])->group(function () {
