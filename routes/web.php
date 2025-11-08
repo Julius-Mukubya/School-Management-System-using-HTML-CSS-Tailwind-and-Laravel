@@ -14,6 +14,7 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingController;
 
 
 /*
@@ -76,8 +77,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports/financial', [ReportController::class, 'financial'])->name('reports.financial');
     Route::get('/reports/students', [ReportController::class, 'students'])->name('reports.students');
     
-    // Settings (TODO) - Commented out until SettingController is created
-    // Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    // Settings Routes
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     
     // Audit (TODO) - Commented out until AuditController is created
     // Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
