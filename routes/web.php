@@ -1,0 +1,176 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FeeController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GradeController;
+use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\EventController;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('index');
+});
+
+
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+Route::middleware(['auth'])->group(function () {
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
+    // Students (Already added)
+    Route::resource('students', StudentController::class);
+    
+    // Teachers (TODO)
+    Route::resource('teachers', TeacherController::class);
+    
+    // Classes (TODO) - Commented out until ClassController is created
+    // Route::resource('classes', ClassController::class);
+    
+    // Grades (TODO)
+    // Route::resource('grades', GradeController::class);
+    
+    // Fees (TODO)
+    Route::resource('fees', FeeController::class);
+    // Route::resource('payments', PaymentController::class);
+    
+    // Library (TODO) - Commented out until LibraryController is created
+    // Route::resource('library', LibraryController::class);
+    
+    // Announcements (TODO) - Commented out until AnnouncementController is created
+    // Route::resource('announcements', AnnouncementController::class);
+    
+    // Events (TODO) - Commented out until EventController is created
+    // Route::resource('events', EventController::class);
+    
+    // Timetable (TODO) - Commented out until TimetableController is created
+    // Route::resource('timetable', TimetableController::class);
+    
+    // Reports (TODO) - Commented out until ReportController is created
+    // Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    
+    // Settings (TODO) - Commented out until SettingController is created
+    // Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    
+    // Audit (TODO) - Commented out until AuditController is created
+    // Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Student Management Routes
+    Route::resource('students', StudentController::class);
+    
+    // Additional student routes
+    Route::get('/students/export/csv', [StudentController::class, 'export'])->name('students.export');
+    Route::post('/students/bulk-action', [StudentController::class, 'bulkAction'])->name('students.bulk-action');
+    Route::get('/students/sections/{classId}', [StudentController::class, 'getSectionsByClass'])->name('students.sections');
+    Route::get('/students/{student}/print-id', [StudentController::class, 'printIdCard'])->name('students.print-id');
+});
+
+
+Route::middleware(['auth'])->group(function () {
+    // Teacher Management Routes
+    Route::resource('teachers', TeacherController::class);
+    
+    // Additional teacher routes
+    Route::get('/teachers/export/csv', [TeacherController::class, 'export'])->name('teachers.export');
+    Route::post('/teachers/bulk-action', [TeacherController::class, 'bulkAction'])->name('teachers.bulk-action');
+    Route::post('/teachers/{teacher}/assign-classes', [TeacherController::class, 'assignClasses'])->name('teachers.assign-classes');
+});
+
+
+
+
+Route::middleware(['auth'])->group(function () {
+    // ✅ Specific routes first
+    Route::get('/attendance/reports', [AttendanceController::class, 'reports'])->name('attendance.reports');
+    Route::get('/attendance/daily-summary', [AttendanceController::class, 'dailySummary'])->name('attendance.daily-summary');
+    Route::get('/attendance/export', [AttendanceController::class, 'export'])->name('attendance.export');
+    Route::get('/attendance/student/{student}/history', [AttendanceController::class, 'studentHistory'])->name('attendance.student-history');
+
+    // ✅ Main attendance routes (placed *after* specific routes)
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::post('/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::post('/attendance/bulk-mark', [AttendanceController::class, 'bulkMark'])->name('attendance.bulk-mark');
+});
+
+
+Route::middleware(['auth'])->group(function () {
+    // Grade Management Routes
+    Route::get('/grades/reports', [GradeController::class, 'reports'])->name('grades.reports');
+    Route::get('/grades/student/{student}/report', [GradeController::class, 'studentReport'])->name('grades.student-report');
+    Route::resource('grades', GradeController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Assessment Management Routes
+    Route::resource('assessments', AssessmentController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Library Management Routes
+    Route::get('/library/issues', [LibraryController::class, 'issues'])->name('library.issues');
+    Route::get('/library/issue-form', [LibraryController::class, 'issueForm'])->name('library.issue-form');
+    Route::post('/library/issue-book', [LibraryController::class, 'issueBook'])->name('library.issue-book');
+    Route::post('/library/return/{issue}', [LibraryController::class, 'returnBook'])->name('library.return');
+    Route::resource('library', LibraryController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Announcement Management Routes
+    Route::resource('announcements', AnnouncementController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Event Management Routes
+    Route::resource('events', EventController::class);
+});
+
+
+Route::middleware(['auth'])->group(function () {
+    
+    // Fee Management Routes
+    Route::prefix('fees')->name('fees.')->group(function () {
+        // Fee Structures
+        Route::get('/', [FeeController::class, 'index'])->name('index');
+        Route::get('/create', [FeeController::class, 'create'])->name('create');
+        Route::post('/', [FeeController::class, 'store'])->name('store');
+        
+        // Student Fees (Move these BEFORE the wildcard route)
+        Route::get('/student-fees/list', [FeeController::class, 'studentFees'])->name('student-fees');
+        Route::get('/student/{student}/payment', [FeeController::class, 'showPaymentForm'])->name('payment-form');
+        Route::post('/student/{student}/payment', [FeeController::class, 'recordPayment'])->name('record-payment');
+        
+        // Reports & Exports
+        Route::get('/reports/defaulters', [FeeController::class, 'defaulters'])->name('defaulters');
+        Route::get('/reports/financial', [FeeController::class, 'reports'])->name('reports');
+        Route::get('/reports/export', [FeeController::class, 'exportPayments'])->name('export-payments');
+        
+        // Receipt
+        Route::get('/payment/{payment}/receipt', [FeeController::class, 'printReceipt'])->name('receipt');
+        
+        // Wildcard route - MUST be last
+        Route::get('/{fee}', [FeeController::class, 'show'])->name('show');
+    });
+});

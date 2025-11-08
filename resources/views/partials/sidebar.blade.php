@@ -1,0 +1,189 @@
+<!-- Sidebar -->
+<aside id="sidebar"
+    class="fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out bg-white dark:bg-gray-800 text-gray-800 dark:text-white w-64 h-screen flex flex-col z-40 shadow-lg">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+        <h1 class="text-xl font-semibold">
+            @php
+                $schoolName = \App\Models\Setting::where('setting_key', 'school_name')->first();
+            @endphp
+            {{ $schoolName ? $schoolName->setting_value : 'School Admin' }}
+        </h1>
+        <button id="sidebar-toggle" class="md:hidden">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-4">
+        <ul class="space-y-2">
+            <!-- Dashboard -->
+            <li>
+                <a href="{{ route('dashboard') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('dashboard') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">dashboard</span> 
+                    Dashboard
+                </a>
+            </li>
+
+            <!-- Students -->
+            @can('students.view')
+            <li>
+                <a href="{{ route('students.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('students.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">group</span> 
+                    Students
+                </a>
+            </li>
+            @endcan
+
+            <!-- Teachers -->
+            @can('teachers.view')
+            <li>
+                <a href="{{ route('teachers.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('teachers.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">co_present</span> 
+                    Teachers
+                </a>
+            </li>
+            @endcan
+
+            <!-- Classes -->
+            <li>
+                <a href="#" onclick="alert('Classes module coming soon!'); return false;" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined">school</span> 
+                    Classes
+                </a>
+            </li>
+
+            <!-- Attendance -->
+            @can('attendance.view')
+            <li>
+                <a href="{{ route('attendance.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('attendance.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">fact_check</span> 
+                    Attendance
+                </a>
+            </li>
+            @endcan
+
+            <!-- Assessments -->
+            <li>
+                <a href="{{ route('assessments.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('assessments.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">assignment</span> 
+                    Assessments
+                </a>
+            </li>
+
+            <!-- Grades -->
+            @can('grades.view')
+            <li>
+                <a href="{{ route('grades.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('grades.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">grade</span> 
+                    Grades
+                </a>
+            </li>
+            @endcan
+
+            <!-- Fees -->
+            @can('fees.view')
+            <li>
+                <a href="{{ route('fees.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('fees.*') || request()->routeIs('payments.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">payments</span> 
+                    Fees & Payments
+                </a>
+            </li>
+            @endcan
+
+            <!-- Library -->
+            <li>
+                <a href="{{ route('library.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('library.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">menu_book</span> 
+                    Library
+                </a>
+            </li>
+
+            <!-- Announcements -->
+            <li>
+                <a href="{{ route('announcements.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('announcements.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">campaign</span> 
+                    Announcements
+                </a>
+            </li>
+
+            <!-- Events -->
+            <li>
+                <a href="{{ route('events.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('events.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">event</span> 
+                    Events
+                </a>
+            </li>
+
+            <!-- Timetable -->
+            <li>
+                <a href="#" onclick="alert('Timetable module coming soon!'); return false;" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined">schedule</span> 
+                    Timetable
+                </a>
+            </li>
+
+            <!-- Divider -->
+            <li class="my-4 border-t border-gray-200 dark:border-gray-700"></li>
+
+            <!-- Reports -->
+            <li>
+                <a href="#" onclick="alert('Reports module coming soon!'); return false;" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined">bar_chart</span> 
+                    Reports
+                </a>
+            </li>
+
+            <!-- Settings -->
+            <li>
+                <a href="#" onclick="alert('Settings module coming soon!'); return false;" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined">settings</span> 
+                    Settings
+                </a>
+            </li>
+
+            <!-- Audit Logs -->
+            <li>
+                <a href="#" onclick="alert('Audit Logs module coming soon!'); return false;" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined">history</span> 
+                    Audit Logs
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- User Info at Bottom -->
+    <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+                <span class="text-white font-semibold">
+                    {{ substr(auth()->user()->username, 0, 1) }}
+                </span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium">{{ auth()->user()->username }}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">
+                    {{ auth()->user()->roles->first()->role_name ?? 'User' }}
+                </p>
+            </div>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="text-red-500 hover:text-red-600" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</aside>

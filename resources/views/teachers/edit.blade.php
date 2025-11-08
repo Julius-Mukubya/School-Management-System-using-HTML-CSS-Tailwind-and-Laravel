@@ -1,0 +1,204 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="flex-1 overflow-y-auto p-4 md:p-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Edit Teacher</h1>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Update teacher information</p>
+        </div>
+        <a href="{{ route('teachers.show', $teacher) }}" 
+           class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg">
+            Cancel
+        </a>
+    </div>
+
+    <!-- Form -->
+    <form action="{{ route('teachers.update', $teacher) }}" method="POST" class="space-y-6">
+        @csrf
+        @method('PUT')
+
+        <!-- Personal Information -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Personal Information</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Employee ID -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Employee ID <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" 
+                           name="employee_id" 
+                           value="{{ old('employee_id', $teacher->employee_id) }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('employee_id') border-red-500 @enderror"
+                           required>
+                    @error('employee_id')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- First Name -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        First Name <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" 
+                           name="first_name" 
+                           value="{{ old('first_name', $teacher->first_name) }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('first_name') border-red-500 @enderror"
+                           required>
+                    @error('first_name')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Last Name -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Last Name <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" 
+                           name="last_name" 
+                           value="{{ old('last_name', $teacher->last_name) }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('last_name') border-red-500 @enderror"
+                           required>
+                    @error('last_name')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Date of Birth -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Date of Birth <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" 
+                           name="date_of_birth" 
+                           value="{{ old('date_of_birth', $teacher->date_of_birth->format('Y-m-d')) }}"
+                           max="{{ date('Y-m-d') }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('date_of_birth') border-red-500 @enderror"
+                           required>
+                    @error('date_of_birth')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Phone <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" 
+                           name="phone" 
+                           value="{{ old('phone', $teacher->phone) }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('phone') border-red-500 @enderror"
+                           required>
+                    @error('phone')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Status <span class="text-red-500">*</span>
+                    </label>
+                    <select name="status" 
+                            class="w-full px-3 py-2 border rounded-lg @error('status') border-red-500 @enderror"
+                            required>
+                        <option value="active" {{ old('status', $teacher->status) == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="inactive" {{ old('status', $teacher->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        <option value="retired" {{ old('status', $teacher->status) == 'retired' ? 'selected' : '' }}>Retired</option>
+                    </select>
+                    @error('status')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Address -->
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address</label>
+                    <textarea name="address" 
+                              rows="3"
+                              class="w-full px-3 py-2 border rounded-lg @error('address') border-red-500 @enderror">{{ old('address', $teacher->address) }}</textarea>
+                    @error('address')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Information -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Professional Information</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Qualification -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Qualification <span class="text-red-500">*</span>
+                    </label>
+                    <select name="qualification" 
+                            class="w-full px-3 py-2 border rounded-lg @error('qualification') border-red-500 @enderror"
+                            required>
+                        <option value="">Select Qualification</option>
+                        <option value="Certificate" {{ old('qualification', $teacher->qualification) == 'Certificate' ? 'selected' : '' }}>Certificate</option>
+                        <option value="Diploma" {{ old('qualification', $teacher->qualification) == 'Diploma' ? 'selected' : '' }}>Diploma</option>
+                        <option value="Bachelor's Degree" {{ old('qualification', $teacher->qualification) == "Bachelor's Degree" ? 'selected' : '' }}>Bachelor's Degree</option>
+                        <option value="Master's Degree" {{ old('qualification', $teacher->qualification) == "Master's Degree" ? 'selected' : '' }}>Master's Degree</option>
+                        <option value="PhD" {{ old('qualification', $teacher->qualification) == 'PhD' ? 'selected' : '' }}>PhD</option>
+                    </select>
+                    @error('qualification')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Specialization -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Specialization
+                    </label>
+                    <input type="text" 
+                           name="specialization" 
+                           value="{{ old('specialization', $teacher->specialization) }}"
+                           placeholder="e.g., Mathematics, Science, English"
+                           class="w-full px-3 py-2 border rounded-lg @error('specialization') border-red-500 @enderror">
+                    @error('specialization')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Hire Date -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Hire Date <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" 
+                           name="hire_date" 
+                           value="{{ old('hire_date', $teacher->hire_date->format('Y-m-d')) }}"
+                           class="w-full px-3 py-2 border rounded-lg @error('hire_date') border-red-500 @enderror"
+                           required>
+                    @error('hire_date')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="flex items-center gap-4">
+            <button type="submit" 
+                    class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">save</span>
+                Update Teacher
+            </button>
+            <a href="{{ route('teachers.show', $teacher) }}" 
+               class="px-6 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+@endsection
