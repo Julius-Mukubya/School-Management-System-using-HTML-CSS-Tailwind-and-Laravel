@@ -16,6 +16,7 @@ use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\ClassController;
 
 
 /*
@@ -46,11 +47,11 @@ Route::middleware(['auth'])->group(function () {
     // Students (Already added)
     Route::resource('students', StudentController::class);
     
-    // Teachers (TODO)
+    // Teachers
     Route::resource('teachers', TeacherController::class);
     
-    // Classes (TODO) - Commented out until ClassController is created
-    // Route::resource('classes', ClassController::class);
+    // Classes Management Routes
+    Route::resource('classes', ClassController::class);
     
     // Grades (TODO)
     // Route::resource('grades', GradeController::class);
