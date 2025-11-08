@@ -17,6 +17,8 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\ClassController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RoleController;
 
 
 /*
@@ -86,6 +88,12 @@ Route::middleware(['auth'])->group(function () {
     // Audit Logs Routes
     Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
     Route::get('/audit/{auditLog}', [AuditLogController::class, 'show'])->name('audit.show');
+    
+    // User Management Routes
+    Route::resource('users', UserController::class);
+    
+    // Role Management Routes
+    Route::resource('roles', RoleController::class);
 });
 
 Route::middleware(['auth'])->group(function () {

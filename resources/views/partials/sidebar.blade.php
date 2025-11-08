@@ -144,6 +144,24 @@
                 </a>
             </li>
 
+            <!-- User Management -->
+            <li>
+                <a href="{{ route('users.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('users.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">people</span> 
+                    Users
+                </a>
+            </li>
+
+            <!-- Role Management -->
+            <li>
+                <a href="{{ route('roles.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('roles.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">admin_panel_settings</span> 
+                    Roles
+                </a>
+            </li>
+
             <!-- Settings -->
             <li>
                 <a href="{{ route('settings.index') }}" 
