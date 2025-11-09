@@ -193,6 +193,12 @@ class DashboardController extends Controller
                 $data['total_students'] = Student::whereIn('class_id', 
                     $teacher->classAssignments->pluck('class_id')
                 )->count();
+                $data['classes_count'] = $teacher->classAssignments->count();
+                $data['today_classes'] = $teacher->classAssignments->count(); // Can be enhanced with timetable
+                $data['pending_assessments'] = DB::table('assessments')
+                    ->where('teacher_id', $teacher->id)
+                    ->where('status', 'pending')
+                    ->count();
             }
         }
 
@@ -210,8 +216,45 @@ class DashboardController extends Controller
         }
 
         if ($user->hasRole('Parent')) {
-            // Parent-specific data (if parent model exists)
-            // You can add parent-student relationships here
+            // Parent-specific data
+            $data['my_children'] = Student::where('parent_id', $user->id)->count();
+            $data['total_pending_fees'] = Student::where('parent_id', $user->id)
+                ->get()
+                ->sum(function($student) {
+                    return $student->fees()->where('status', '!=', 'paid')->sum('balance');
+                });
+            $data['children_list'] = Student::where('parent_id', $user->id)->get();
+        }
+
+        if ($user->hasRole('Librarian')) {
+            // Librarian-specific data
+            $data['total_books'] = DB::table('library_books')->sum('quantity');
+            $data['available_books'] = DB::table('library_books')->sum('available');
+            $data['books_issued'] = DB::table('book_issues')->where('status', 'issued')->count();
+            $data['overdue_books'] = DB::table('book_issues')
+                ->where('status', 'issued')
+                ->where('due_date', '<', now())
+                ->count();
+            $data['returned_today'] = DB::table('book_issues')
+                ->where('status', 'returned')
+                ->whereDate('return_date', today())
+                ->count();
+        }
+
+        if ($user->hasRole('Accountant')) {
+            // Accountant-specific data
+            $data['total_revenue'] = Payment::sum('amount_paid');
+            $data['total_expenses'] = DB::table('expenses')->where('status', 'paid')->sum('amount');
+            $data['this_month_revenue'] = Payment::whereMonth('payment_date', Carbon::now()->month)
+                ->whereYear('payment_date', Carbon::now()->year)
+                ->sum('amount_paid');
+            $data['this_month_expenses'] = DB::table('expenses')
+                ->where('status', 'paid')
+                ->whereMonth('date', Carbon::now()->month)
+                ->whereYear('date', Carbon::now()->year)
+                ->sum('amount');
+            $data['net_income'] = $data['this_month_revenue'] - $data['this_month_expenses'];
+            $data['pending_approvals'] = DB::table('expenses')->where('status', 'pending')->count();
         }
 
         if ($user->hasAnyRole(['Admin', 'Super Admin', 'Principal'])) {
@@ -231,6 +274,13 @@ class DashboardController extends Controller
                     ->groupBy('student_id')
                     ->havingRaw('percentage < 75');
             })->count();
+            
+            $data['total_users'] = DB::table('users')->count();
+            $data['active_teachers'] = Teacher::where('status', 'active')->count();
+            $data['active_students'] = Student::where('status', 'active')->count();
+            $data['total_books'] = DB::table('library_books')->sum('quantity');
+            $data['books_issued'] = DB::table('book_issues')->where('status', 'issued')->count();
+            $data['pending_expenses'] = DB::table('expenses')->where('status', 'pending')->count();
         }
 
         if ($user->hasRole('Bursar')) {
@@ -244,6 +294,14 @@ class DashboardController extends Controller
                 ->sum('amount_paid');
             $data['pending_fees_count'] = DB::table('student_fees')
                 ->where('status', '!=', 'paid')
+                ->count();
+            $data['total_expenses'] = DB::table('expenses')->sum('amount');
+            $data['this_month_expenses'] = DB::table('expenses')
+                ->whereMonth('date', Carbon::now()->month)
+                ->whereYear('date', Carbon::now()->year)
+                ->sum('amount');
+            $data['pending_expenses'] = DB::table('expenses')
+                ->where('status', 'pending')
                 ->count();
         }
 

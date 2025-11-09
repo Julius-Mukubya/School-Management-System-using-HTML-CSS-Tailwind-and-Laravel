@@ -52,4 +52,9 @@ class ProfileController extends Controller
         return redirect()->route('profile.show')
             ->with('success', 'Password updated successfully!');
     }
+
+    public function permissions()
+    {
+        return view('profile.permissions');
+    }
 }

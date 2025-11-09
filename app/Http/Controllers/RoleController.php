@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\Permission;
 use Illuminate\Http\Request;
+use App\Traits\LogsActivity;
 
 class RoleController extends Controller
 {
+    use LogsActivity;
     public function index()
     {
         $roles = Role::withCount(['users', 'permissions'])->get();
@@ -39,6 +41,8 @@ class RoleController extends Controller
         if (isset($validated['permissions'])) {
             $role->permissions()->attach($validated['permissions']);
         }
+
+        $this->logCreate($role, "Created role: {$role->role_name}");
 
         return redirect()->route('roles.index')
             ->with('success', 'Role created successfully!');
@@ -75,6 +79,8 @@ class RoleController extends Controller
 
         $role->permissions()->sync($validated['permissions'] ?? []);
 
+        $this->logUpdate($role, "Updated role: {$role->role_name}");
+
         return redirect()->route('roles.index')
             ->with('success', 'Role updated successfully!');
     }
@@ -87,6 +93,9 @@ class RoleController extends Controller
                 ->with('error', 'Cannot delete role with assigned users!');
         }
 
+        $roleName = $role->role_name;
+        $this->logDelete($role, "Deleted role: {$roleName}");
+        
         $role->delete();
 
         return redirect()->route('roles.index')

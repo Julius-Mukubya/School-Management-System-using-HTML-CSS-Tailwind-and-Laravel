@@ -8,9 +8,11 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
+use App\Traits\LogsActivity;
 
 class AuthController extends Controller
 {
+    use LogsActivity;
     // Show login page
     public function showLoginForm()
     {
@@ -27,6 +29,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->filled('remember-me'))) {
             $request->session()->regenerate();
+            $this->logLogin(auth()->user());
             return redirect()->intended('/dashboard')->with('success', 'Welcome back!');
         }
 
@@ -38,6 +41,9 @@ class AuthController extends Controller
     // Handle logout
     public function logout(Request $request)
     {
+        $user = auth()->user();
+        $this->logLogout($user);
+        
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

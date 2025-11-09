@@ -115,6 +115,8 @@
         darkModeIcon.textContent = isDark ? "light_mode" : "dark_mode";
     });
     </script>
+
+    @stack('scripts')
 </body>
 
 </html>

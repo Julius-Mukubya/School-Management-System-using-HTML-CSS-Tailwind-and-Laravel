@@ -5,10 +5,25 @@
 <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
     <!-- Welcome Message -->
     <div class="mb-4">
-        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-            Welcome back, {{ auth()->user()->username }}!
-        </h2>
-        <p class="text-sm text-gray-600 dark:text-gray-400">
+        <div class="flex items-center gap-3">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
+                Welcome back, {{ auth()->user()->username }}!
+            </h2>
+            @if(auth()->user()->roles->first())
+                <span class="px-3 py-1 text-xs font-semibold rounded-full 
+                    @if(auth()->user()->hasRole('Super Admin')) bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300
+                    @elseif(auth()->user()->hasRole('Admin')) bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
+                    @elseif(auth()->user()->hasRole('Teacher')) bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
+                    @elseif(auth()->user()->hasRole('Student')) bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
+                    @elseif(auth()->user()->hasRole('Bursar')) bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300
+                    @else bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300
+                    @endif">
+                    <span class="material-symbols-outlined text-xs align-middle">badge</span>
+                    {{ auth()->user()->roles->first()->role_name }}
+                </span>
+            @endif
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             {{ $schoolName }} - 
             @if($currentAcademicYear && $currentTerm)
                 {{ $currentAcademicYear->year_name }} ({{ $currentTerm->term_name }})
@@ -18,7 +33,8 @@
 
     <!-- Statistics Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Total Students -->
+        <!-- Total Students - Show to Admin, Teacher, Bursar -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher', 'Bursar']))
         <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
             <div class="flex items-center justify-between">
                 <div>
@@ -30,8 +46,10 @@
                 <span class="material-symbols-outlined text-4xl text-blue-500">group</span>
             </div>
         </div>
+        @endif
 
-        <!-- Total Teachers -->
+        <!-- Total Teachers - Show to Admin only -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
         <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
             <div class="flex items-center justify-between">
                 <div>
@@ -43,8 +61,10 @@
                 <span class="material-symbols-outlined text-4xl text-green-500">co_present</span>
             </div>
         </div>
+        @endif
 
-        <!-- Total Classes/Sections -->
+        <!-- Total Classes/Sections - Show to Admin, Teacher -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher']))
         <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
             <div class="flex items-center justify-between">
                 <div>
@@ -56,8 +76,10 @@
                 <span class="material-symbols-outlined text-4xl text-purple-500">school</span>
             </div>
         </div>
+        @endif
 
-        <!-- Total Revenue -->
+        <!-- Total Revenue - Show to Admin, Bursar only -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Bursar']))
         <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
             <div class="flex items-center justify-between">
                 <div>
@@ -69,11 +91,12 @@
                 <span class="material-symbols-outlined text-4xl text-yellow-500">payments</span>
             </div>
         </div>
+        @endif
     </div>
 
     <!-- Role-Specific Widgets -->
     @if(auth()->user()->hasAnyRole(['Admin', 'Super Admin', 'Principal']))
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
                 <p class="text-sm text-blue-600 dark:text-blue-400">Pending Payments</p>
                 <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
@@ -92,30 +115,213 @@
                     {{ $userData['low_attendance_students'] ?? 0 }}
                 </h4>
             </div>
+            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
+                <p class="text-sm text-purple-600 dark:text-purple-400">Total Users</p>
+                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+                    {{ $userData['total_users'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800">
+                <p class="text-sm text-indigo-600 dark:text-indigo-400">Library Books</p>
+                <h4 class="text-xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">
+                    {{ $userData['total_books'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-pink-50 dark:bg-pink-900/20 border border-pink-200 dark:border-pink-800">
+                <p class="text-sm text-pink-600 dark:text-pink-400">Books Issued</p>
+                <h4 class="text-xl font-bold text-pink-700 dark:text-pink-300 mt-1">
+                    {{ $userData['books_issued'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+                <p class="text-sm text-orange-600 dark:text-orange-400">Pending Expenses</p>
+                <h4 class="text-xl font-bold text-orange-700 dark:text-orange-300 mt-1">
+                    {{ $userData['pending_expenses'] ?? 0 }}
+                </h4>
+            </div>
         </div>
     @endif
 
     @if(auth()->user()->hasRole('Bursar'))
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
                 <p class="text-sm text-green-600 dark:text-green-400">Today's Collection</p>
                 <h4 class="text-xl font-bold text-green-700 dark:text-green-300 mt-1">
-                    {{ $currency }} {{ number_format($userData['today_payments'] ?? 0) }}
+                    UGX {{ number_format($userData['today_payments'] ?? 0, 0) }}
                 </h4>
             </div>
             <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
-                <p class="text-sm text-blue-600 dark:text-blue-400">This Month</p>
+                <p class="text-sm text-blue-600 dark:text-blue-400">This Month Revenue</p>
                 <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
-                    {{ $currency }} {{ number_format($userData['this_month_payments'] ?? 0) }}
+                    UGX {{ number_format($userData['this_month_payments'] ?? 0, 0) }}
                 </h4>
             </div>
             <div class="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
                 <p class="text-sm text-red-600 dark:text-red-400">Pending Fees</p>
                 <h4 class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">
-                    {{ $userData['pending_fees_count'] ?? 0 }}
+                    {{ $userData['pending_fees_count'] ?? 0 }} Students
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+                <p class="text-sm text-orange-600 dark:text-orange-400">This Month Expenses</p>
+                <h4 class="text-xl font-bold text-orange-700 dark:text-orange-300 mt-1">
+                    UGX {{ number_format($userData['this_month_expenses'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
+                <p class="text-sm text-yellow-600 dark:text-yellow-400">Pending Expenses</p>
+                <h4 class="text-xl font-bold text-yellow-700 dark:text-yellow-300 mt-1">
+                    {{ $userData['pending_expenses'] ?? 0 }} Items
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
+                <p class="text-sm text-purple-600 dark:text-purple-400">Net (Revenue - Expenses)</p>
+                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+                    UGX {{ number_format(($userData['this_month_payments'] ?? 0) - ($userData['this_month_expenses'] ?? 0), 0) }}
                 </h4>
             </div>
         </div>
+    @endif
+
+    @if(auth()->user()->hasRole('Teacher'))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                <p class="text-sm text-blue-600 dark:text-blue-400">My Classes</p>
+                <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
+                    {{ $userData['classes_count'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                <p class="text-sm text-green-600 dark:text-green-400">My Students</p>
+                <h4 class="text-xl font-bold text-green-700 dark:text-green-300 mt-1">
+                    {{ $userData['total_students'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
+                <p class="text-sm text-purple-600 dark:text-purple-400">Today's Classes</p>
+                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+                    {{ $userData['today_classes'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+                <p class="text-sm text-orange-600 dark:text-orange-400">Pending Assessments</p>
+                <h4 class="text-xl font-bold text-orange-700 dark:text-orange-300 mt-1">
+                    {{ $userData['pending_assessments'] ?? 0 }}
+                </h4>
+            </div>
+        </div>
+    @endif
+
+    @if(auth()->user()->hasRole('Librarian'))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800">
+                <p class="text-sm text-indigo-600 dark:text-indigo-400">Total Books</p>
+                <h4 class="text-xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">
+                    {{ $userData['total_books'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                <p class="text-sm text-green-600 dark:text-green-400">Available Books</p>
+                <h4 class="text-xl font-bold text-green-700 dark:text-green-300 mt-1">
+                    {{ $userData['available_books'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                <p class="text-sm text-blue-600 dark:text-blue-400">Currently Issued</p>
+                <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
+                    {{ $userData['books_issued'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+                <p class="text-sm text-red-600 dark:text-red-400">Overdue Books</p>
+                <h4 class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">
+                    {{ $userData['overdue_books'] ?? 0 }}
+                </h4>
+            </div>
+        </div>
+    @endif
+
+    @if(auth()->user()->hasRole('Accountant'))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                <p class="text-sm text-green-600 dark:text-green-400">This Month Revenue</p>
+                <h4 class="text-xl font-bold text-green-700 dark:text-green-300 mt-1">
+                    UGX {{ number_format($userData['this_month_revenue'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+                <p class="text-sm text-red-600 dark:text-red-400">This Month Expenses</p>
+                <h4 class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">
+                    UGX {{ number_format($userData['this_month_expenses'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
+                <p class="text-sm text-purple-600 dark:text-purple-400">Net Income</p>
+                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+                    UGX {{ number_format($userData['net_income'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                <p class="text-sm text-blue-600 dark:text-blue-400">Total Revenue (All Time)</p>
+                <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
+                    UGX {{ number_format($userData['total_revenue'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+                <p class="text-sm text-orange-600 dark:text-orange-400">Total Expenses (All Time)</p>
+                <h4 class="text-xl font-bold text-orange-700 dark:text-orange-300 mt-1">
+                    UGX {{ number_format($userData['total_expenses'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
+                <p class="text-sm text-yellow-600 dark:text-yellow-400">Pending Approvals</p>
+                <h4 class="text-xl font-bold text-yellow-700 dark:text-yellow-300 mt-1">
+                    {{ $userData['pending_approvals'] ?? 0 }}
+                </h4>
+            </div>
+        </div>
+    @endif
+
+    @if(auth()->user()->hasRole('Parent'))
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                <p class="text-sm text-blue-600 dark:text-blue-400">My Children</p>
+                <h4 class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1">
+                    {{ $userData['my_children'] ?? 0 }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
+                <p class="text-sm text-yellow-600 dark:text-yellow-400">Total Pending Fees</p>
+                <h4 class="text-xl font-bold text-yellow-700 dark:text-yellow-300 mt-1">
+                    UGX {{ number_format($userData['total_pending_fees'] ?? 0, 0) }}
+                </h4>
+            </div>
+            <div class="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                <p class="text-sm text-green-600 dark:text-green-400">Children Enrolled</p>
+                <h4 class="text-xl font-bold text-green-700 dark:text-green-300 mt-1">
+                    {{ $userData['my_children'] ?? 0 }}
+                </h4>
+            </div>
+        </div>
+
+        @if(isset($userData['children_list']) && $userData['children_list']->count() > 0)
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+            <h4 class="font-medium text-gray-700 dark:text-gray-200 mb-3">My Children</h4>
+            <div class="space-y-2">
+                @foreach($userData['children_list'] as $child)
+                <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div>
+                        <p class="font-medium text-gray-800 dark:text-gray-100">{{ $child->first_name }} {{ $child->last_name }}</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ $child->class->class_name ?? 'N/A' }} - {{ $child->section->section_name ?? 'N/A' }}</p>
+                    </div>
+                    <a href="{{ route('students.show', $child) }}" class="text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                @endforeach
+            </div>
+        </div>
+        @endif
     @endif
 
     @if(auth()->user()->hasRole('Student'))
@@ -141,15 +347,21 @@
         </div>
     @endif
 
-    <!-- Charts -->
+    <!-- Charts - Show to Admin, Teacher, Bursar -->
+    @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher', 'Bursar']))
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Student Enrollment Trend -->
+        <!-- Student Enrollment Trend - Admin only -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
         <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
             <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">Student Enrollment Trend</h4>
-            <canvas id="enrollmentChart" class="h-48"></canvas>
+            <div style="height: 250px; position: relative;">
+                <canvas id="enrollmentChart"></canvas>
+            </div>
         </div>
+        @endif
 
-        <!-- Fees Collection Overview -->
+        <!-- Fees Collection Overview - Admin, Bursar -->
+        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Bursar']))
         <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
             <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">
                 Fees Collection Overview
@@ -159,9 +371,13 @@
                     </span>
                 @endif
             </h4>
-            <canvas id="feesChart" class="h-48"></canvas>
+            <div style="height: 250px; position: relative;">
+                <canvas id="feesChart"></canvas>
+            </div>
         </div>
+        @endif
     </div>
+    @endif
 
     <!-- Announcements & Quick Links -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -268,11 +484,13 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function() {
     // Enrollment Trend Chart
-    const enrollmentCtx = document.getElementById('enrollmentChart').getContext('2d');
-    new Chart(enrollmentCtx, {
+    const enrollmentCanvas = document.getElementById('enrollmentChart');
+    if (enrollmentCanvas) {
+        const enrollmentCtx = enrollmentCanvas.getContext('2d');
+        new Chart(enrollmentCtx, {
         type: 'line',
         data: {
             labels: {!! json_encode($enrollmentTrend['labels']) !!},
@@ -302,11 +520,14 @@
                 }
             }
         }
-    });
+        });
+    }
 
     // Fees Collection Chart
-    const feesCtx = document.getElementById('feesChart').getContext('2d');
-    new Chart(feesCtx, {
+    const feesCanvas = document.getElementById('feesChart');
+    if (feesCanvas) {
+        const feesCtx = feesCanvas.getContext('2d');
+        new Chart(feesCtx, {
         type: 'bar',
         data: {
             labels: {!! json_encode($feesCollection['labels']) !!},
@@ -343,7 +564,9 @@
                 }
             }
         }
-    });
+        });
+    }
+});
 </script>
 @endpush
 @endsection

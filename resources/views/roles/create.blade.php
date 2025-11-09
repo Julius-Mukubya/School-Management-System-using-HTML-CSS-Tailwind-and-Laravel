@@ -47,21 +47,74 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Permissions
-                    </label>
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                        @foreach($permissions as $permission)
-                        <label class="flex items-center gap-2 p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
-                            <input type="checkbox" 
-                                   name="permissions[]" 
-                                   value="{{ $permission->id }}"
-                                   {{ in_array($permission->id, old('permissions', [])) ? 'checked' : '' }}
-                                   class="rounded text-blue-600 focus:ring-blue-500">
-                            <span class="text-sm text-gray-700 dark:text-gray-300">{{ $permission->permission_name }}</span>
-                        </label>
-                        @endforeach
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Permissions
+                            </label>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                <span id="selectedCount">0</span> of {{ $permissions->count() }} selected
+                            </p>
+                        </div>
+                        @if(!$permissions->isEmpty())
+                        <div class="flex gap-2">
+                            <button type="button" onclick="selectAllPermissions()" 
+                                    class="text-xs px-3 py-1 bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-700 dark:text-green-300 rounded">
+                                Select All
+                            </button>
+                            <button type="button" onclick="deselectAllPermissions()" 
+                                    class="text-xs px-3 py-1 bg-red-100 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 text-red-700 dark:text-red-300 rounded">
+                                Deselect All
+                            </button>
+                        </div>
+                        @endif
                     </div>
+                    
+                    @if($permissions->isEmpty())
+                        <div class="p-6 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg text-center">
+                            <span class="material-symbols-outlined text-4xl text-yellow-600 dark:text-yellow-400 mb-2 block">warning</span>
+                            <p class="text-yellow-800 dark:text-yellow-300 font-medium mb-2">No Permissions Available</p>
+                            <p class="text-sm text-yellow-700 dark:text-yellow-400 mb-3">You need to seed permissions first.</p>
+                            <code class="text-xs bg-yellow-100 dark:bg-yellow-900/40 px-3 py-1 rounded">php artisan db:seed --class=PermissionSeeder</code>
+                        </div>
+                    @else
+                        @php
+                            $groupedPermissions = $permissions->groupBy(function($permission) {
+                                return explode('.', $permission->permission_name)[0];
+                            });
+                        @endphp
+                        
+                        <div class="space-y-4 max-h-96 overflow-y-auto border border-gray-300 dark:border-gray-600 rounded-lg p-4">
+                            @foreach($groupedPermissions as $module => $modulePermissions)
+                                <div class="border-b border-gray-200 dark:border-gray-700 pb-3 last:border-0">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 capitalize flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-sm">folder</span>
+                                            {{ $module }} ({{ $modulePermissions->count() }})
+                                        </h4>
+                                        <button type="button" 
+                                                onclick="toggleModulePermissions('{{ $module }}')" 
+                                                class="text-xs px-2 py-1 text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                                            Toggle All
+                                        </button>
+                                    </div>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-2" data-module="{{ $module }}">
+                                        @foreach($modulePermissions as $permission)
+                                        <label class="flex items-center gap-2 p-2 border border-gray-200 dark:border-gray-700 rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition">
+                                            <input type="checkbox" 
+                                                   name="permissions[]" 
+                                                   value="{{ $permission->id }}"
+                                                   {{ in_array($permission->id, old('permissions', [])) ? 'checked' : '' }}
+                                                   class="permission-checkbox rounded text-blue-600 focus:ring-blue-500">
+                                            <span class="text-xs text-gray-700 dark:text-gray-300">{{ explode('.', $permission->permission_name)[1] }}</span>
+                                        </label>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                    
                     @error('permissions')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -82,4 +135,51 @@
         </form>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    function updateSelectedCount() {
+        const total = document.querySelectorAll('.permission-checkbox').length;
+        const checked = document.querySelectorAll('.permission-checkbox:checked').length;
+        const counter = document.getElementById('selectedCount');
+        if (counter) {
+            counter.textContent = checked;
+        }
+    }
+
+    function selectAllPermissions() {
+        document.querySelectorAll('.permission-checkbox').forEach(checkbox => {
+            checkbox.checked = true;
+        });
+        updateSelectedCount();
+    }
+
+    function deselectAllPermissions() {
+        document.querySelectorAll('.permission-checkbox').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        updateSelectedCount();
+    }
+
+    function toggleModulePermissions(module) {
+        const moduleDiv = document.querySelector(`[data-module="${module}"]`);
+        const checkboxes = moduleDiv.querySelectorAll('.permission-checkbox');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = !allChecked;
+        });
+        updateSelectedCount();
+    }
+
+    // Add event listeners to all checkboxes to update count
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.permission-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectedCount);
+        });
+        // Initialize count on page load
+        updateSelectedCount();
+    });
+</script>
+@endpush
 @endsection

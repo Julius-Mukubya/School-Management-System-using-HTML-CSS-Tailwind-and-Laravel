@@ -23,14 +23,31 @@
         </div>
 
         <div class="p-8">
+            @if($role->role_name === 'Super Admin')
+            <div class="mb-6 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-l-4 border-yellow-500 rounded-lg">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-3xl text-yellow-600 dark:text-yellow-400">verified</span>
+                    <div>
+                        <p class="font-semibold text-gray-800 dark:text-gray-100">Super Admin - Full Access</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">This role bypasses all permission checks and has unrestricted access to all features.</p>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 text-center">
                     <p class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">{{ $role->users->count() }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Users Assigned</p>
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $role->permissions->count() }}</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Permissions</p>
+                    @if($role->role_name === 'Super Admin')
+                        <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">ALL</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Full Access</p>
+                    @else
+                        <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $role->permissions->count() }}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Permissions</p>
+                    @endif
                 </div>
                 <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 text-center">
                     <p class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">{{ $role->created_at->format('Y') }}</p>
@@ -59,23 +76,49 @@
     </div>
 
     <!-- Permissions -->
-    @if($role->permissions->count() > 0)
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden mb-6">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Permissions</h3>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+                Permissions ({{ $role->permissions->count() }})
+            </h3>
         </div>
         <div class="p-6">
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                @foreach($role->permissions as $permission)
-                <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-sm">check_circle</span>
-                    <span class="text-sm text-gray-700 dark:text-gray-300">{{ $permission->permission_name }}</span>
+            @if($role->permissions->count() > 0)
+                @php
+                    $groupedPermissions = $role->permissions->groupBy(function($permission) {
+                        return explode('.', $permission->permission_name)[0];
+                    });
+                @endphp
+                
+                <div class="space-y-6">
+                    @foreach($groupedPermissions as $module => $modulePermissions)
+                        <div>
+                            <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-3 capitalize flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm text-purple-600 dark:text-purple-400">folder</span>
+                                {{ $module }} ({{ $modulePermissions->count() }})
+                            </h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                @foreach($modulePermissions as $permission)
+                                <div class="flex items-center gap-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                    <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-xs">check_circle</span>
+                                    <span class="text-xs text-gray-700 dark:text-gray-300">{{ explode('.', $permission->permission_name)[1] }}</span>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-                @endforeach
-            </div>
+            @else
+                <div class="text-center py-8">
+                    <span class="material-symbols-outlined text-4xl text-gray-400 mb-2 block">lock</span>
+                    <p class="text-gray-500 dark:text-gray-400">No permissions assigned to this role</p>
+                    <a href="{{ route('roles.edit', $role) }}" class="text-blue-600 hover:text-blue-700 text-sm mt-2 inline-block">
+                        Add Permissions
+                    </a>
+                </div>
+            @endif
         </div>
     </div>
-    @endif
 
     <!-- Users with this role -->
     @if($role->users->count() > 0)

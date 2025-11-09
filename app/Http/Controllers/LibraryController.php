@@ -58,11 +58,12 @@ class LibraryController extends Controller
 
     public function show(LibraryBook $library)
     {
-        $library->load(['bookIssues' => function($query) {
+        $book = $library;
+        $book->load(['bookIssues' => function($query) {
             $query->with('student')->orderBy('issue_date', 'desc');
         }]);
 
-        return view('library.show', compact('library'));
+        return view('library.show', compact('book'));
     }
 
     public function edit(LibraryBook $library)

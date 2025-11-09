@@ -116,6 +116,7 @@ Route::middleware(['auth'])->group(function () {
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile/permissions', [ProfileController::class, 'permissions'])->name('profile.permissions');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
@@ -188,6 +189,14 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     // Event Management Routes
     Route::resource('events', EventController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    // Expense Management Routes
+    Route::resource('expenses', \App\Http\Controllers\ExpenseController::class);
+    Route::patch('/expenses/{expense}/approve', [\App\Http\Controllers\ExpenseController::class, 'approve'])->name('expenses.approve');
+    Route::patch('/expenses/{expense}/reject', [\App\Http\Controllers\ExpenseController::class, 'reject'])->name('expenses.reject');
+    Route::patch('/expenses/{expense}/mark-paid', [\App\Http\Controllers\ExpenseController::class, 'markAsPaid'])->name('expenses.mark-paid');
 });
 
 

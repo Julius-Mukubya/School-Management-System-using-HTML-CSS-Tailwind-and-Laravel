@@ -44,8 +44,13 @@
                     <p class="text-xs text-gray-600 dark:text-gray-400">Users</p>
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-3 text-center">
-                    <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">{{ $role->permissions_count }}</p>
-                    <p class="text-xs text-gray-600 dark:text-gray-400">Permissions</p>
+                    @if($role->role_name === 'Super Admin')
+                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">ALL</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Full Access</p>
+                    @else
+                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">{{ $role->permissions_count }}</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Permissions</p>
+                    @endif
                 </div>
             </div>
 

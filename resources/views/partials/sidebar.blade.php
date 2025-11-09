@@ -46,6 +46,7 @@
             @endcan
 
             <!-- Classes -->
+            @can('classes.view')
             <li>
                 <a href="{{ route('classes.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('classes.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -53,8 +54,10 @@
                     Classes
                 </a>
             </li>
+            @endcan
 
             <!-- Timetable -->
+            @can('timetable.view')
             <li>
                 <a href="{{ route('timetable.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('timetable.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -62,6 +65,7 @@
                     Timetable
                 </a>
             </li>
+            @endcan
 
             <!-- Attendance -->
             @can('attendance.view')
@@ -75,6 +79,7 @@
             @endcan
 
             <!-- Assessments -->
+            @can('assessments.view')
             <li>
                 <a href="{{ route('assessments.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('assessments.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -82,6 +87,7 @@
                     Assessments
                 </a>
             </li>
+            @endcan
 
             <!-- Grades -->
             @can('grades.view')
@@ -105,7 +111,19 @@
             </li>
             @endcan
 
+            <!-- Expenses -->
+            @can('expenses.view')
+            <li>
+                <a href="{{ route('expenses.index') }}" 
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('expenses.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                    <span class="material-symbols-outlined">receipt_long</span> 
+                    Expenses
+                </a>
+            </li>
+            @endcan
+
             <!-- Library -->
+            @can('library.view')
             <li>
                 <a href="{{ route('library.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('library.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -113,8 +131,10 @@
                     Library
                 </a>
             </li>
+            @endcan
 
             <!-- Announcements -->
+            @can('announcements.view')
             <li>
                 <a href="{{ route('announcements.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('announcements.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -122,8 +142,10 @@
                     Announcements
                 </a>
             </li>
+            @endcan
 
             <!-- Events -->
+            @can('events.view')
             <li>
                 <a href="{{ route('events.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('events.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -131,11 +153,13 @@
                     Events
                 </a>
             </li>
+            @endcan
 
             <!-- Divider -->
             <li class="my-4 border-t border-gray-200 dark:border-gray-700"></li>
 
             <!-- Reports -->
+            @can('reports.view')
             <li>
                 <a href="{{ route('reports.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('reports.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -143,8 +167,10 @@
                     Reports
                 </a>
             </li>
+            @endcan
 
             <!-- User Management -->
+            @can('users.view')
             <li>
                 <a href="{{ route('users.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('users.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -152,8 +178,10 @@
                     Users
                 </a>
             </li>
+            @endcan
 
             <!-- Role Management -->
+            @can('roles.view')
             <li>
                 <a href="{{ route('roles.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('roles.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -161,8 +189,10 @@
                     Roles
                 </a>
             </li>
+            @endcan
 
             <!-- Settings -->
+            @can('settings.view')
             <li>
                 <a href="{{ route('settings.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('settings.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -170,8 +200,10 @@
                     Settings
                 </a>
             </li>
+            @endcan
 
             <!-- Audit Logs -->
+            @can('audit.view')
             <li>
                 <a href="{{ route('audit.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('audit.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
@@ -179,6 +211,7 @@
                     Audit Logs
                 </a>
             </li>
+            @endcan
         </ul>
     </nav>
 

@@ -113,15 +113,21 @@ class User extends Authenticatable
 
     /**
      * Check if user has a specific permission
+     * Super Admin always has all permissions
      */
     public function hasPermission($permissionName)
     {
+        // Super Admin has all permissions
+        if ($this->hasRole('Super Admin')) {
+            return true;
+        }
+
         return $this->roles()->whereHas('permissions', function($query) use ($permissionName) {
             $query->where('permission_name', $permissionName);
         })->exists();
     }
 
-        /**
+    /**
      * Get all user permissions
      */
     public function getAllPermissions()
@@ -132,6 +138,22 @@ class User extends Authenticatable
             ->pluck('permissions')
             ->flatten()
             ->unique('id');
+    }
+
+    /**
+     * Check if user is Super Admin
+     */
+    public function isSuperAdmin()
+    {
+        return $this->hasRole('Super Admin');
+    }
+
+    /**
+     * Check if user is Admin or Super Admin
+     */
+    public function isAdmin()
+    {
+        return $this->hasAnyRole(['Admin', 'Super Admin']);
     }
 
 }

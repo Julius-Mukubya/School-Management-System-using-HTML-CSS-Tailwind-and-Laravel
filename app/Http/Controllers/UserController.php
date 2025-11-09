@@ -6,9 +6,11 @@ use App\Models\User;
 use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Traits\LogsActivity;
 
 class UserController extends Controller
 {
+    use LogsActivity;
     public function index()
     {
         $users = User::with('roles')->paginate(20);
@@ -42,6 +44,8 @@ class UserController extends Controller
         ]);
 
         $user->roles()->attach($validated['roles']);
+
+        $this->logCreate($user, "Created user: {$user->username}");
 
         return redirect()->route('users.index')
             ->with('success', 'User created successfully!');
@@ -85,6 +89,8 @@ class UserController extends Controller
 
         $user->roles()->sync($validated['roles']);
 
+        $this->logUpdate($user, "Updated user: {$user->username}");
+
         return redirect()->route('users.index')
             ->with('success', 'User updated successfully!');
     }
@@ -97,6 +103,9 @@ class UserController extends Controller
                 ->with('error', 'You cannot delete your own account!');
         }
 
+        $username = $user->username;
+        $this->logDelete($user, "Deleted user: {$username}");
+        
         $user->delete();
 
         return redirect()->route('users.index')

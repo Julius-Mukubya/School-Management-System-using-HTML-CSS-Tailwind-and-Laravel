@@ -17,6 +17,11 @@ class CheckPermission
             return redirect()->route('login');
         }
 
+        // Super Admin bypasses all permission checks
+        if (auth()->user()->hasRole('Super Admin')) {
+            return $next($request);
+        }
+
         if (!auth()->user()->hasPermission($permission)) {
             abort(403, 'Unauthorized action.');
         }
