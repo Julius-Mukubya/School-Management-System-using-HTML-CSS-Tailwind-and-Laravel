@@ -19,6 +19,7 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\ClassController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ProfileController;
 
 
 /*
@@ -94,6 +95,12 @@ Route::middleware(['auth'])->group(function () {
     
     // Role Management Routes
     Route::resource('roles', RoleController::class);
+    
+    // Profile Routes
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
 
 Route::middleware(['auth'])->group(function () {

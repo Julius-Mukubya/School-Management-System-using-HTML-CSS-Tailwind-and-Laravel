@@ -184,24 +184,26 @@
 
     <!-- User Info at Bottom -->
     <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-        <div class="flex items-center gap-3">
+        <a href="{{ route('profile.show') }}" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition mb-2">
             <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
                 <span class="text-white font-semibold">
-                    {{ substr(auth()->user()->username, 0, 1) }}
+                    {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
                 </span>
             </div>
             <div class="flex-1">
-                <p class="text-sm font-medium">{{ auth()->user()->username }}</p>
+                <p class="text-sm font-medium text-gray-800 dark:text-gray-100">{{ auth()->user()->username }}</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ auth()->user()->roles->first()->role_name ?? 'User' }}
                 </p>
             </div>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="text-red-500 hover:text-red-600" title="Logout">
-                    <span class="material-symbols-outlined">logout</span>
-                </button>
-            </form>
-        </div>
+            <span class="material-symbols-outlined text-gray-400">chevron_right</span>
+        </a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 dark:text-red-400 transition">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Logout</span>
+            </button>
+        </form>
     </div>
 </aside>

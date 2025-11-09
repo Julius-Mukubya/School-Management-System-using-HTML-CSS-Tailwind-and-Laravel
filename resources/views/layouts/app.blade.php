@@ -49,22 +49,27 @@
                 <button id="sidebar-toggle-open" class="md:hidden">
                     <span class="material-symbols-outlined text-gray-800 dark:text-gray-100">menu</span>
                 </button>
-                <h2 class="text-lg font-semibold">Dashboard Overview</h2>
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Dashboard Overview</h2>
             </div>
             <div class="flex items-center gap-4">
-                <input type="text" placeholder="Search..."
-                    class="hidden sm:block px-3 py-2 border rounded-lg text-sm bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                 <!-- Dark Mode Toggle -->
-                <button id="dark-mode-toggle">
+                <button id="dark-mode-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                     <span class="material-symbols-outlined text-gray-700 dark:text-gray-200"
                         id="dark-mode-icon">dark_mode</span>
                 </button>
-                <button><span
-                        class="material-symbols-outlined text-gray-700 dark:text-gray-200">notifications</span></button>
-                <div class="flex items-center gap-2">
-                    <img src="https://i.pravatar.cc/40" alt="Profile" class="w-8 h-8 rounded-full">
-                    <p class="text-sm font-medium hidden sm:block">Admin</p>
-                </div>
+                <!-- Notifications -->
+                <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <span class="material-symbols-outlined text-gray-700 dark:text-gray-200">notifications</span>
+                </button>
+                <!-- User Profile -->
+                <a href="{{ route('profile.show') }}" class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">
+                            {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
+                        </span>
+                    </div>
+                    <p class="text-sm font-medium text-gray-800 dark:text-gray-100 hidden sm:block">{{ auth()->user()->username }}</p>
+                </a>
             </div>
         </header>
 
