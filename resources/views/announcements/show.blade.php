@@ -13,7 +13,7 @@
                 Back
             </a>
             <a href="{{ route('announcements.edit', $announcement) }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">edit</span>
                 Edit
             </a>
@@ -23,13 +23,13 @@
     <div class="max-w-4xl mx-auto">
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+            <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-6 text-white">
                 <div class="flex items-center justify-between mb-4">
                     <span class="px-3 py-1 text-sm rounded-full bg-white/20 backdrop-blur-sm">
                         {{ ucfirst($announcement->target_audience) }}
                     </span>
                     @if($announcement->is_active)
-                        <span class="px-3 py-1 text-sm rounded-full bg-green-500/80">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#3b9b9b]/80">
                             Active
                         </span>
                     @else
@@ -51,8 +51,8 @@
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                                <span class="material-symbols-outlined text-blue-600 dark:text-blue-300">calendar_today</span>
+                            <div class="w-10 h-10 bg-[#e8dcc8] dark:bg-[#7a5f3a] rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[#be9a6c] dark:text-[#c9a87e]">calendar_today</span>
                             </div>
                             <div>
                                 <p class="text-xs text-gray-500 dark:text-gray-400">Date</p>
@@ -63,8 +63,8 @@
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
-                                <span class="material-symbols-outlined text-green-600 dark:text-green-300">person</span>
+                            <div class="w-10 h-10 bg-[#cce9e9] dark:bg-green-900 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3]">person</span>
                             </div>
                             <div>
                                 <p class="text-xs text-gray-500 dark:text-gray-400">Posted By</p>

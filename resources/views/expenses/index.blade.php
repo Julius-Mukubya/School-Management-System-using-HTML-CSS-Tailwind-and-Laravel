@@ -9,7 +9,7 @@
         </div>
         @can('expenses.create')
         <a href="{{ route('expenses.create') }}" 
-           class="mt-4 md:mt-0 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+           class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
             Record Expense
         </a>
@@ -17,8 +17,8 @@
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -50,7 +50,7 @@
                         UGX {{ number_format($stats['this_month'], 0) }}
                     </h3>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-blue-500">calendar_month</span>
+                <span class="material-symbols-outlined text-4xl text-[#be9a6c]">calendar_month</span>
             </div>
         </div>
 
@@ -74,7 +74,7 @@
                         {{ $stats['paid_count'] }}
                     </h3>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-green-500">check_circle</span>
+                <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">check_circle</span>
             </div>
         </div>
     </div>
@@ -110,7 +110,7 @@
                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="flex-1 px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
                 <a href="{{ route('expenses.index') }}" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600">
@@ -141,7 +141,7 @@
                             {{ $expense->date->format('M d, Y') }}
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
-                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]">
                                 {{ $expense->expense_category }}
                             </span>
                         </td>
@@ -155,22 +155,22 @@
                             @if($expense->status === 'pending')
                                 <span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">Pending</span>
                             @elseif($expense->status === 'approved')
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Approved</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">Approved</span>
                             @elseif($expense->status === 'rejected')
                                 <span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">Rejected</span>
                             @else
-                                <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">Paid</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]">Paid</span>
                             @endif
                         </td>
                         <td class="px-6 py-4 text-sm">
                             <div class="flex items-center gap-2">
                                 <a href="{{ route('expenses.show', $expense) }}" 
-                                   class="text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                                   class="text-[#be9a6c] hover:text-[#a68558] dark:text-[#be9a6c]">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
                                 @can('expenses.edit')
                                 <a href="{{ route('expenses.edit', $expense) }}" 
-                                   class="text-green-600 hover:text-green-700 dark:text-green-400">
+                                   class="text-[#3b9b9b] hover:text-[#2d7a7a] dark:text-[#66b3b3]">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </a>
                                 @endcan

@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('timetable.index') }}" class="text-indigo-600 hover:text-indigo-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('timetable.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Timetable
         </a>
@@ -11,11 +11,11 @@
     </div>
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-        <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 p-8 text-white">
+        <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-8 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-3xl font-bold mb-2">{{ $timetable->subject->subject_name }}</h2>
-                    <div class="flex items-center gap-4 text-indigo-100">
+                    <div class="flex items-center gap-4 text-[#e8dcc8]">
                         <div class="flex items-center gap-1">
                             <span class="material-symbols-outlined text-sm">calendar_today</span>
                             {{ $timetable->day_of_week }}
@@ -72,7 +72,7 @@
 
             <div class="flex gap-3 mt-8">
                 <a href="{{ route('timetable.edit', $timetable) }}" 
-                   class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Period
                 </a>

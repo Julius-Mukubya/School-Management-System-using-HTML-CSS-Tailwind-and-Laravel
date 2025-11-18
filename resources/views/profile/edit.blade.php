@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('profile.show') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('profile.show') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Profile
         </a>
@@ -12,8 +12,8 @@
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -33,7 +33,7 @@
                            name="username" 
                            id="username" 
                            value="{{ old('username', $user->username) }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('username')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -48,7 +48,7 @@
                            name="email" 
                            id="email" 
                            value="{{ old('email', $user->email) }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('email')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -58,7 +58,7 @@
 
             <div class="flex gap-3 mt-6">
                 <button type="submit" 
-                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Update Profile
                 </button>
@@ -85,7 +85,7 @@
                     <input type="password" 
                            name="current_password" 
                            id="current_password" 
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('current_password')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -99,7 +99,7 @@
                     <input type="password" 
                            name="password" 
                            id="password" 
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('password')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -114,7 +114,7 @@
                     <input type="password" 
                            name="password_confirmation" 
                            id="password_confirmation" 
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                 </div>
             </div>

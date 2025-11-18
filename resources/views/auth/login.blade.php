@@ -1,8 +1,8 @@
 <x-guest-layout>
     <!-- Session Status -->
     @if (session('status'))
-        <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <p class="text-green-700 dark:text-green-300 text-sm">{{ session('status') }}</p>
+        <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+            <p class="text-[#2d7a7a] dark:text-[#66b3b3] text-sm">{{ session('status') }}</p>
         </div>
     @endif
 

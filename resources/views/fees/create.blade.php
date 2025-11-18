@@ -85,7 +85,7 @@
         </div>
         
         <div class="mt-6 flex gap-4">
-            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <button type="submit" class="px-6 py-2 bg-[#be9a6c] text-white rounded-lg hover:bg-[#a68558]">
                 Create Fee Structure
             </button>
             <a href="{{ route('fees.index') }}" class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">

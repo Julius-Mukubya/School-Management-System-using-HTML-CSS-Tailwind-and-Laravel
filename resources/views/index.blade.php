@@ -290,7 +290,7 @@
                 </div>
             </section>
             <section
-                class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-background-dark/30 dark:to-background-dark py-20 sm:py-24">
+                class="bg-gradient-to-br from-[#f5ede3] to-[#e8dcc8] dark:from-background-dark/30 dark:to-background-dark py-20 sm:py-24">
                 <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2
                         class="text-3xl font-bold tracking-tight text-background-dark dark:text-background-light sm:text-4xl">

@@ -8,15 +8,15 @@
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage system users and their roles</p>
         </div>
         <a href="{{ route('users.create') }}" 
-           class="mt-4 md:mt-0 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+           class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
             Add User
         </a>
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -55,7 +55,7 @@
                         <td class="px-6 py-4">
                             <div class="flex flex-wrap gap-1">
                                 @foreach($user->roles as $role)
-                                    <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]">
                                         {{ $role->role_name }}
                                     </span>
                                 @endforeach
@@ -66,11 +66,11 @@
                         </td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <a href="{{ route('users.show', $user) }}" 
-                               class="text-blue-600 hover:text-blue-800 dark:text-blue-400">
+                               class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]">
                                 <span class="material-symbols-outlined text-sm">visibility</span>
                             </a>
                             <a href="{{ route('users.edit', $user) }}" 
-                               class="text-green-600 hover:text-green-800 dark:text-green-400">
+                               class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]">
                                 <span class="material-symbols-outlined text-sm">edit</span>
                             </a>
                             @if($user->id !== auth()->id())

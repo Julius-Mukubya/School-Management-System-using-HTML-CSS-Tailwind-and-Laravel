@@ -15,7 +15,7 @@
                 Defaulters
             </a>
             <a href="{{ route('fees.reports') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">bar_chart</span>
                 Reports
             </a>
@@ -32,7 +32,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Total Paid</p>
-            <h3 class="text-2xl font-bold text-green-600 mt-1">
+            <h3 class="text-2xl font-bold text-[#3b9b9b] mt-1">
                 {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($stats['total_paid']) }}
             </h3>
         </div>
@@ -90,7 +90,7 @@
             <!-- Actions -->
             <div class="flex gap-2">
                 <button type="submit" 
-                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-1">
+                        class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-1">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Search
                 </button>
@@ -124,8 +124,8 @@
                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                    <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                         {{ substr($fee->student->first_name, 0, 1) }}{{ substr($fee->student->last_name, 0, 1) }}
                                     </span>
                                 </div>
@@ -151,7 +151,7 @@
                         <td class="px-4 py-3 text-right text-sm font-medium text-gray-900 dark:text-gray-100">
                             {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount) }}
                         </td>
-                        <td class="px-4 py-3 text-right text-sm font-medium text-green-600">
+                        <td class="px-4 py-3 text-right text-sm font-medium text-[#3b9b9b]">
                             {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount_paid) }}
                         </td>
                         <td class="px-4 py-3 text-right text-sm font-medium text-red-600">
@@ -159,7 +159,7 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             @if($fee->status == 'paid')
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                     Paid
                                 </span>
                             @elseif($fee->status == 'partial')
@@ -180,13 +180,13 @@
                             <div class="flex items-center justify-center gap-2">
                                 @if($fee->status != 'paid')
                                 <a href="{{ route('fees.payment-form', $fee->student) }}" 
-                                   class="text-green-600 hover:text-green-800 dark:text-green-400" 
+                                   class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Record Payment">
                                     <span class="material-symbols-outlined text-sm">payments</span>
                                 </a>
                                 @endif
                                 <a href="{{ route('students.show', $fee->student) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                    title="View Student">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>

@@ -10,13 +10,13 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('students.export', request()->query()) }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">download</span>
                 Export CSV
             </a>
             @can('students.create')
             <a href="{{ route('students.create') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Add Student
             </a>
@@ -26,8 +26,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -94,7 +94,7 @@
             <!-- Actions -->
             <div class="flex gap-2">
                 <button type="submit" 
-                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-1">
+                        class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-1">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Search
                 </button>
@@ -114,7 +114,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Active</p>
-            <h3 class="text-2xl font-bold text-green-600 mt-1">
+            <h3 class="text-2xl font-bold text-[#3b9b9b] mt-1">
                 {{ \App\Models\Student::where('status', 'active')->count() }}
             </h3>
         </div>
@@ -126,7 +126,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Graduated</p>
-            <h3 class="text-2xl font-bold text-blue-600 mt-1">
+            <h3 class="text-2xl font-bold text-[#be9a6c] mt-1">
                 {{ \App\Models\Student::where('status', 'graduated')->count() }}
             </h3>
         </div>
@@ -175,8 +175,8 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <span class="text-blue-600 dark:text-blue-300 font-semibold">
+                                <div class="w-10 h-10 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                    <span class="text-[#be9a6c] dark:text-[#c9a87e] font-semibold">
                                         {{ substr($student->first_name, 0, 1) }}{{ substr($student->last_name, 0, 1) }}
                                     </span>
                                 </div>
@@ -201,7 +201,7 @@
                         </td>
                         <td class="px-4 py-3">
                             @if($student->status == 'active')
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                     Active
                                 </span>
                             @elseif($student->status == 'inactive')
@@ -209,7 +209,7 @@
                                     Inactive
                                 </span>
                             @elseif($student->status == 'graduated')
-                                <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                     Graduated
                                 </span>
                             @else
@@ -221,7 +221,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <a href="{{ route('students.show', $student) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" title="View">
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" title="View">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
                                 @can('students.edit')
@@ -250,7 +250,7 @@
                     @empty
                     <tr>
                         <td colspan="8" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
-                            No students found. <a href="{{ route('students.create') }}" class="text-blue-600 hover:underline">Add your first student</a>
+                            No students found. <a href="{{ route('students.create') }}" class="text-[#be9a6c] hover:underline">Add your first student</a>
                         </td>
                     </tr>
                     @endforelse
@@ -273,7 +273,7 @@
             @csrf
             <input type="hidden" name="student_ids" id="bulk-student-ids">
             <button type="submit" name="action" value="activate" 
-                    class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-sm">
+                    class="px-3 py-1 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded text-sm">
                 Activate
             </button>
             <button type="submit" name="action" value="deactivate" 

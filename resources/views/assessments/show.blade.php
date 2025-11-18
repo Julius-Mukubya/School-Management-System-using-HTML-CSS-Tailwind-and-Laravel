@@ -14,7 +14,7 @@
                 Back
             </a>
             <a href="{{ route('assessments.edit', $assessment) }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">edit</span>
                 Edit
             </a>
@@ -66,12 +66,12 @@
                 <div class="space-y-3">
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Total Grades</p>
-                        <p class="text-2xl font-bold text-blue-600">{{ $assessment->grades->count() }}</p>
+                        <p class="text-2xl font-bold text-[#be9a6c]">{{ $assessment->grades->count() }}</p>
                     </div>
                     @if($assessment->grades->count() > 0)
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Average Score</p>
-                        <p class="text-2xl font-bold text-green-600">
+                        <p class="text-2xl font-bold text-[#3b9b9b]">
                             {{ number_format($assessment->grades->avg('marks_obtained'), 2) }}
                         </p>
                     </div>
@@ -120,8 +120,8 @@
                                 </td>
                                 <td class="px-4 py-3 text-center">
                                     <span class="px-3 py-1 text-sm rounded-full 
-                                        @if($grade->grade == 'A' || $grade->grade == 'A+') bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
-                                        @elseif($grade->grade == 'B' || $grade->grade == 'B+') bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
+                                        @if($grade->grade == 'A' || $grade->grade == 'A+') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
+                                        @elseif($grade->grade == 'B' || $grade->grade == 'B+') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
                                         @elseif($grade->grade == 'C' || $grade->grade == 'C+') bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
                                         @else bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300
                                         @endif">

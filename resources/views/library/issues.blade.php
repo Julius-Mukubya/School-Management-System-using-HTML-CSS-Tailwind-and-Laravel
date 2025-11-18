@@ -14,7 +14,7 @@
                 Books
             </a>
             <a href="{{ route('library.issue-form') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Issue Book
             </a>
@@ -22,8 +22,8 @@
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -44,7 +44,7 @@
                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
             </div>
             <div class="flex items-end">
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
             </div>
@@ -93,7 +93,7 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <span class="px-2 py-1 text-xs rounded-full 
-                                {{ $issue->status == 'issued' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' : 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' }}">
+                                {{ $issue->status == 'issued' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' : 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]' }}">
                                 {{ ucfirst($issue->status) }}
                             </span>
                         </td>
@@ -101,7 +101,7 @@
                             @if($issue->status == 'issued')
                             <form action="{{ route('library.return', $issue) }}" method="POST" class="inline">
                                 @csrf
-                                <button type="submit" class="text-green-600 hover:text-green-800 dark:text-green-400" title="Mark as Returned">
+                                <button type="submit" class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" title="Mark as Returned">
                                     <span class="material-symbols-outlined text-sm">check_circle</span>
                                 </button>
                             </form>

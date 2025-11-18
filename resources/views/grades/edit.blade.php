@@ -32,8 +32,8 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-4">Student Information</h3>
                 <div class="flex flex-col items-center mb-4">
-                    <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-3">
-                        <span class="text-2xl text-blue-600 dark:text-blue-300 font-bold">
+                    <div class="w-16 h-16 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center mb-3">
+                        <span class="text-2xl text-[#be9a6c] dark:text-[#c9a87e] font-bold">
                             {{ substr($grade->student->first_name, 0, 1) }}{{ substr($grade->student->last_name, 0, 1) }}
                         </span>
                     </div>
@@ -115,7 +115,7 @@
                                    max="{{ $grade->assessment->max_marks }}"
                                    step="0.01"
                                    required
-                                   class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100 focus:ring-2 focus:ring-blue-500"
+                                   class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100 focus:ring-2 focus:ring-[#be9a6c]"
                                    onchange="calculateGrade()">
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                 Maximum marks: {{ $grade->assessment->max_marks }}
@@ -144,7 +144,7 @@
                                 Percentage
                             </label>
                             <div class="px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg">
-                                <span id="percentage" class="text-lg font-semibold text-blue-600 dark:text-blue-400">
+                                <span id="percentage" class="text-lg font-semibold text-[#be9a6c] dark:text-[#be9a6c]">
                                     {{ number_format(($grade->marks_obtained / $grade->assessment->max_marks) * 100, 2) }}%
                                 </span>
                             </div>
@@ -158,13 +158,13 @@
                             <textarea name="remarks" 
                                       rows="3"
                                       placeholder="Optional remarks about the student's performance"
-                                      class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100 focus:ring-2 focus:ring-blue-500">{{ old('remarks', $grade->remarks) }}</textarea>
+                                      class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100 focus:ring-2 focus:ring-[#be9a6c]">{{ old('remarks', $grade->remarks) }}</textarea>
                         </div>
 
                         <!-- Grading Scale Info -->
-                        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                            <h4 class="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-2">Grading Scale</h4>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-blue-700 dark:text-blue-400">
+                        <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044] rounded-lg p-4">
+                            <h4 class="text-sm font-semibold text-[#8e7044] dark:text-[#c9a87e] mb-2">Grading Scale</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-[#a68558] dark:text-[#be9a6c]">
                                 <div>A+ : 90-100%</div>
                                 <div>A : 80-89%</div>
                                 <div>B+ : 70-79%</div>
@@ -183,7 +183,7 @@
                                 Cancel
                             </a>
                             <button type="submit" 
-                                    class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                                    class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                                 <span class="material-symbols-outlined text-sm">save</span>
                                 Update Grade
                             </button>

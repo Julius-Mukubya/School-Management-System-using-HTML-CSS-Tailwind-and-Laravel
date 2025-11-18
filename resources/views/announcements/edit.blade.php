@@ -62,7 +62,7 @@
 
                 <div class="flex items-center">
                     <input type="checkbox" name="is_active" id="is_active" value="1" {{ old('is_active', $announcement->is_active) ? 'checked' : '' }}
-                           class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                           class="w-4 h-4 text-[#be9a6c] border-gray-300 rounded focus:ring-[#be9a6c]">
                     <label for="is_active" class="ml-2 text-sm text-gray-700 dark:text-gray-300">
                         Active (visible to users)
                     </label>
@@ -75,7 +75,7 @@
                     Cancel
                 </a>
                 <button type="submit" 
-                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Update Announcement
                 </button>

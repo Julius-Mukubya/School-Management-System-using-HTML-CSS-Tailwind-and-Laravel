@@ -88,7 +88,7 @@
         </div>
         
         <div class="mt-6 flex gap-4">
-            <button type="submit" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+            <button type="submit" class="px-6 py-2 bg-[#3b9b9b] text-white rounded-lg hover:bg-[#2d7a7a]">
                 Record Payment
             </button>
             <a href="{{ route('fees.student-fees') }}" class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
@@ -111,8 +111,8 @@
                     </p>
                 </div>
                 <div class="text-right">
-                    <p class="font-bold text-green-600">UGX {{ number_format($payment->amount_paid) }}</p>
-                    <a href="{{ route('fees.receipt', $payment) }}" target="_blank" class="text-xs text-blue-600 hover:underline">
+                    <p class="font-bold text-[#3b9b9b]">UGX {{ number_format($payment->amount_paid) }}</p>
+                    <a href="{{ route('fees.receipt', $payment) }}" target="_blank" class="text-xs text-[#be9a6c] hover:underline">
                         Print Receipt
                     </a>
                 </div>

@@ -17,7 +17,7 @@
             <!-- Dashboard -->
             <li>
                 <a href="{{ route('dashboard') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('dashboard') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('dashboard') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">dashboard</span> 
                     Dashboard
                 </a>
@@ -27,7 +27,7 @@
             @can('students.view')
             <li>
                 <a href="{{ route('students.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('students.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('students.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">group</span> 
                     Students
                 </a>
@@ -38,7 +38,7 @@
             @can('teachers.view')
             <li>
                 <a href="{{ route('teachers.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('teachers.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('teachers.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">co_present</span> 
                     Teachers
                 </a>
@@ -49,7 +49,7 @@
             @can('classes.view')
             <li>
                 <a href="{{ route('classes.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('classes.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('classes.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">school</span> 
                     Classes
                 </a>
@@ -60,7 +60,7 @@
             @can('timetable.view')
             <li>
                 <a href="{{ route('timetable.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('timetable.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('timetable.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">schedule</span> 
                     Timetable
                 </a>
@@ -71,7 +71,7 @@
             @can('attendance.view')
             <li>
                 <a href="{{ route('attendance.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('attendance.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('attendance.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">fact_check</span> 
                     Attendance
                 </a>
@@ -82,7 +82,7 @@
             @can('assessments.view')
             <li>
                 <a href="{{ route('assessments.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('assessments.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('assessments.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">assignment</span> 
                     Assessments
                 </a>
@@ -93,7 +93,7 @@
             @can('grades.view')
             <li>
                 <a href="{{ route('grades.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('grades.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('grades.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">grade</span> 
                     Grades
                 </a>
@@ -104,7 +104,7 @@
             @can('fees.view')
             <li>
                 <a href="{{ route('fees.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('fees.*') || request()->routeIs('payments.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('fees.*') || request()->routeIs('payments.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">payments</span> 
                     Fees & Payments
                 </a>
@@ -115,7 +115,7 @@
             @can('expenses.view')
             <li>
                 <a href="{{ route('expenses.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('expenses.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('expenses.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">receipt_long</span> 
                     Expenses
                 </a>
@@ -126,7 +126,7 @@
             @can('library.view')
             <li>
                 <a href="{{ route('library.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('library.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('library.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">menu_book</span> 
                     Library
                 </a>
@@ -137,7 +137,7 @@
             @can('announcements.view')
             <li>
                 <a href="{{ route('announcements.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('announcements.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('announcements.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">campaign</span> 
                     Announcements
                 </a>
@@ -148,7 +148,7 @@
             @can('events.view')
             <li>
                 <a href="{{ route('events.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('events.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('events.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">event</span> 
                     Events
                 </a>
@@ -162,7 +162,7 @@
             @can('reports.view')
             <li>
                 <a href="{{ route('reports.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('reports.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('reports.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">bar_chart</span> 
                     Reports
                 </a>
@@ -173,7 +173,7 @@
             @can('users.view')
             <li>
                 <a href="{{ route('users.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('users.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('users.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">people</span> 
                     Users
                 </a>
@@ -184,7 +184,7 @@
             @can('roles.view')
             <li>
                 <a href="{{ route('roles.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('roles.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('roles.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">admin_panel_settings</span> 
                     Roles
                 </a>
@@ -195,7 +195,7 @@
             @can('settings.view')
             <li>
                 <a href="{{ route('settings.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('settings.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('settings.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">settings</span> 
                     Settings
                 </a>
@@ -206,7 +206,7 @@
             @can('audit.view')
             <li>
                 <a href="{{ route('audit.index') }}" 
-                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('audit.*') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : '' }}">
+                   class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('audit.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">
                     <span class="material-symbols-outlined">history</span> 
                     Audit Logs
                 </a>
@@ -218,7 +218,7 @@
     <!-- User Info at Bottom -->
     <div class="p-4 border-t border-gray-200 dark:border-gray-700">
         <a href="{{ route('profile.show') }}" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition mb-2">
-            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-full bg-[#f5ede3]0 flex items-center justify-center">
                 <span class="text-white font-semibold">
                     {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
                 </span>

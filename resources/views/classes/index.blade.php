@@ -8,15 +8,15 @@
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage school classes and sections</p>
         </div>
         <a href="{{ route('classes.create') }}" 
-           class="mt-4 md:mt-0 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+           class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
             Add Class
         </a>
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -30,7 +30,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($classes as $class)
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">
-            <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 p-6 text-white">
+            <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-6 text-white">
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-2xl font-bold">{{ $class->class_name }}</h3>
                     <span class="text-4xl font-bold opacity-50">{{ $class->class_numeric }}</span>
@@ -44,8 +44,8 @@
                 @endif
                 
                 <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 text-center">
-                        <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ $class->students_count }}</p>
+                    <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg p-3 text-center">
+                        <p class="text-2xl font-bold text-[#be9a6c] dark:text-[#be9a6c]">{{ $class->students_count }}</p>
                         <p class="text-xs text-gray-600 dark:text-gray-400">Students</p>
                     </div>
                     <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-3 text-center">
@@ -56,7 +56,7 @@
 
                 <div class="flex items-center gap-2">
                     <a href="{{ route('classes.show', $class) }}" 
-                       class="flex-1 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm rounded-lg text-center">
+                       class="flex-1 px-3 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white text-sm rounded-lg text-center">
                         View Details
                     </a>
                     <a href="{{ route('classes.edit', $class) }}" 

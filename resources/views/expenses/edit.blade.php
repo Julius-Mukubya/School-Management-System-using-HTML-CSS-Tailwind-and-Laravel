@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('expenses.show', $expense) }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('expenses.show', $expense) }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Expense
         </a>
@@ -22,7 +22,7 @@
                         Category <span class="text-red-500">*</span>
                     </label>
                     <select name="expense_category" id="expense_category" required
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                         <option value="">Select Category</option>
                         @foreach($categories as $key => $category)
                             <option value="{{ $key }}" {{ old('expense_category', $expense->expense_category) == $key ? 'selected' : '' }}>{{ $category }}</option>
@@ -39,7 +39,7 @@
                     </label>
                     <input type="number" name="amount" id="amount" step="1" min="0" value="{{ old('amount', $expense->amount) }}" required
                            placeholder="Enter amount in UGX"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('amount')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -50,7 +50,7 @@
                         Date <span class="text-red-500">*</span>
                     </label>
                     <input type="date" name="date" id="date" value="{{ old('date', $expense->date->format('Y-m-d')) }}" required
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('date')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -62,7 +62,7 @@
                     </label>
                     <input type="text" name="vendor_name" id="vendor_name" value="{{ old('vendor_name', $expense->vendor_name) }}"
                            placeholder="e.g., ABC Supplies"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('vendor_name')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -74,7 +74,7 @@
                     </label>
                     <input type="text" name="receipt_number" id="receipt_number" value="{{ old('receipt_number', $expense->receipt_number) }}"
                            placeholder="e.g., RCP-2024-001"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('receipt_number')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -86,7 +86,7 @@
                     </label>
                     <textarea name="description" id="description" rows="4"
                               placeholder="Enter expense details..."
-                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">{{ old('description', $expense->description) }}</textarea>
+                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">{{ old('description', $expense->description) }}</textarea>
                     @error('description')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -95,7 +95,7 @@
 
             <div class="flex gap-3 mt-6">
                 <button type="submit" 
-                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Update Expense
                 </button>

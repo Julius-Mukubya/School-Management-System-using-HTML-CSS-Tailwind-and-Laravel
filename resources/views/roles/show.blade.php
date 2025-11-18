@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('roles.index') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('roles.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Roles
         </a>
@@ -36,8 +36,8 @@
             @endif
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">{{ $role->users->count() }}</p>
+                <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg p-6 text-center">
+                    <p class="text-4xl font-bold text-[#be9a6c] dark:text-[#be9a6c] mb-2">{{ $role->users->count() }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Users Assigned</p>
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
@@ -49,8 +49,8 @@
                         <p class="text-sm text-gray-600 dark:text-gray-400">Permissions</p>
                     @endif
                 </div>
-                <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">{{ $role->created_at->format('Y') }}</p>
+                <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-6 text-center">
+                    <p class="text-4xl font-bold text-[#3b9b9b] dark:text-[#66b3b3] mb-2">{{ $role->created_at->format('Y') }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Created Year</p>
                 </div>
             </div>
@@ -100,7 +100,7 @@
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                                 @foreach($modulePermissions as $permission)
                                 <div class="flex items-center gap-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                                    <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-xs">check_circle</span>
+                                    <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3] text-xs">check_circle</span>
                                     <span class="text-xs text-gray-700 dark:text-gray-300">{{ explode('.', $permission->permission_name)[1] }}</span>
                                 </div>
                                 @endforeach
@@ -112,7 +112,7 @@
                 <div class="text-center py-8">
                     <span class="material-symbols-outlined text-4xl text-gray-400 mb-2 block">lock</span>
                     <p class="text-gray-500 dark:text-gray-400">No permissions assigned to this role</p>
-                    <a href="{{ route('roles.edit', $role) }}" class="text-blue-600 hover:text-blue-700 text-sm mt-2 inline-block">
+                    <a href="{{ route('roles.edit', $role) }}" class="text-[#be9a6c] hover:text-[#a68558] text-sm mt-2 inline-block">
                         Add Permissions
                     </a>
                 </div>
@@ -146,7 +146,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             @if($user->status === 'active')
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">Active</span>
                             @elseif($user->status === 'suspended')
                                 <span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">Suspended</span>
                             @else

@@ -12,11 +12,11 @@
         <a href="{{ route('reports.attendance') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
-                <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                    <span class="material-symbols-outlined text-3xl text-blue-600 dark:text-blue-400">fact_check</span>
+                <div class="p-3 bg-[#e8dcc8] dark:bg-[#7a5f3a]/30 rounded-lg">
+                    <span class="material-symbols-outlined text-3xl text-[#be9a6c] dark:text-[#be9a6c]">fact_check</span>
                 </div>
             </div>
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-[#be9a6c] dark:group-hover:text-[#be9a6c]">
                 Attendance Report
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">
@@ -28,11 +28,11 @@
         <a href="{{ route('reports.academic') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
-                <div class="p-3 bg-green-100 dark:bg-green-900/30 rounded-lg">
-                    <span class="material-symbols-outlined text-3xl text-green-600 dark:text-green-400">grade</span>
+                <div class="p-3 bg-[#cce9e9] dark:bg-[#1f5555]/30 rounded-lg">
+                    <span class="material-symbols-outlined text-3xl text-[#3b9b9b] dark:text-[#66b3b3]">grade</span>
                 </div>
             </div>
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-green-600 dark:group-hover:text-green-400">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-[#3b9b9b] dark:group-hover:text-green-400">
                 Academic Report
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">

@@ -10,12 +10,12 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('library.issues') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">library_books</span>
                 Book Issues
             </a>
             <a href="{{ route('library.create') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Add Book
             </a>
@@ -24,8 +24,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -64,7 +64,7 @@
                     Clear
                 </a>
                 <button type="submit" 
-                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Search
                 </button>
@@ -100,7 +100,7 @@
                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ $book->author }}</td>
                         <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{{ $book->isbn ?? '-' }}</td>
                         <td class="px-4 py-3">
-                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                 {{ $book->category }}
                             </span>
                         </td>
@@ -109,19 +109,19 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <span class="px-2 py-1 text-xs rounded-full 
-                                {{ $book->available > 0 ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' }}">
+                                {{ $book->available > 0 ? 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' }}">
                                 {{ $book->available }}
                             </span>
                         </td>
                         <td class="px-4 py-3 text-center">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('library.show', $book) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                    title="View">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
                                 <a href="{{ route('library.edit', $book) }}" 
-                                   class="text-green-600 hover:text-green-800 dark:text-green-400" 
+                                   class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Edit">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </a>

@@ -20,7 +20,7 @@
             </a>
             @can('teachers.edit')
             <a href="{{ route('teachers.edit', $teacher) }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">edit</span>
                 Edit
             </a>
@@ -30,8 +30,8 @@
 
     <!-- Success Message -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -41,8 +41,8 @@
             <!-- Profile Card -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <div class="flex flex-col items-center">
-                    <div class="w-24 h-24 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mb-4">
-                        <span class="text-4xl text-green-600 dark:text-green-300 font-bold">
+                    <div class="w-24 h-24 rounded-full bg-[#cce9e9] dark:bg-green-900 flex items-center justify-center mb-4">
+                        <span class="text-4xl text-[#3b9b9b] dark:text-[#66b3b3] font-bold">
                             {{ substr($teacher->first_name, 0, 1) }}{{ substr($teacher->last_name, 0, 1) }}
                         </span>
                     </div>
@@ -54,7 +54,7 @@
                     </p>
                     <div class="mt-3">
                         @if($teacher->status == 'active')
-                            <span class="px-3 py-1 text-sm rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                            <span class="px-3 py-1 text-sm rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                 Active
                             </span>
                         @elseif($teacher->status == 'inactive')
@@ -62,7 +62,7 @@
                                 Inactive
                             </span>
                         @else
-                            <span class="px-3 py-1 text-sm rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                            <span class="px-3 py-1 text-sm rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                 {{ ucfirst($teacher->status) }}
                             </span>
                         @endif
@@ -138,13 +138,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
                     <p class="text-sm text-gray-500 dark:text-gray-400">Classes Taught</p>
-                    <h3 class="text-2xl font-bold text-blue-600 mt-1">
+                    <h3 class="text-2xl font-bold text-[#be9a6c] mt-1">
                         {{ $stats['classes_taught'] }}
                     </h3>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
                     <p class="text-sm text-gray-500 dark:text-gray-400">Subjects</p>
-                    <h3 class="text-2xl font-bold text-green-600 mt-1">
+                    <h3 class="text-2xl font-bold text-[#3b9b9b] mt-1">
                         {{ $stats['subjects_taught'] }}
                     </h3>
                 </div>
@@ -176,7 +176,7 @@
                                     {{ $assignment->academicYear->year_name }} | {{ $assignment->term->term_name }}
                                 </p>
                             </div>
-                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                 Active
                             </span>
                         </div>
@@ -217,7 +217,7 @@
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Account Status</p>
                         @if($teacher->user->status == 'active')
-                            <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                 Active
                             </span>
                         @else

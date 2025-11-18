@@ -8,15 +8,15 @@
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage class schedules and periods</p>
         </div>
         <a href="{{ route('timetable.create') }}" 
-           class="mt-4 md:mt-0 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+           class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
             Add Period
         </a>
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -46,7 +46,7 @@
                 </select>
             </div>
             <div class="flex items-end">
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
             </div>
@@ -65,7 +65,7 @@
         @foreach(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as $day)
             @if($groupedTimetables->has($day))
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-                <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-3">
+                <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] px-6 py-3">
                     <h3 class="text-lg font-semibold text-white">{{ $day }}</h3>
                 </div>
                 <div class="overflow-x-auto">
@@ -107,7 +107,7 @@
                                 </td>
                                 <td class="px-6 py-4 text-right space-x-2">
                                     <a href="{{ route('timetable.edit', $entry) }}" 
-                                       class="text-blue-600 hover:text-blue-800 dark:text-blue-400">
+                                       class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]">
                                         <span class="material-symbols-outlined text-sm">edit</span>
                                     </a>
                                     <form action="{{ route('timetable.destroy', $entry) }}" method="POST" class="inline"

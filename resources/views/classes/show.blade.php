@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('classes.index') }}" class="text-indigo-600 hover:text-indigo-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('classes.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Classes
         </a>
@@ -11,11 +11,11 @@
     </div>
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden mb-6">
-        <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 p-8 text-white">
+        <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-8 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-3xl font-bold mb-2">{{ $class->class_name }}</h2>
-                    <p class="text-indigo-100">Class Level: {{ $class->class_numeric }}</p>
+                    <p class="text-[#e8dcc8]">Class Level: {{ $class->class_numeric }}</p>
                 </div>
                 <div class="text-6xl font-bold opacity-30">{{ $class->class_numeric }}</div>
             </div>
@@ -30,23 +30,23 @@
             @endif
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">{{ $studentCount }}</p>
+                <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg p-6 text-center">
+                    <p class="text-4xl font-bold text-[#be9a6c] dark:text-[#be9a6c] mb-2">{{ $studentCount }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Total Students</p>
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
                     <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $sectionCount }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Streams</p>
                 </div>
-                <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">{{ $class->created_at->format('Y') }}</p>
+                <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-6 text-center">
+                    <p class="text-4xl font-bold text-[#3b9b9b] dark:text-[#66b3b3] mb-2">{{ $class->created_at->format('Y') }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Created Year</p>
                 </div>
             </div>
 
             <div class="flex gap-3">
                 <a href="{{ route('classes.edit', $class) }}" 
-                   class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Class
                 </a>
@@ -115,7 +115,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             @if($student->status === 'active')
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">Active</span>
                             @else
                                 <span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">Inactive</span>
                             @endif

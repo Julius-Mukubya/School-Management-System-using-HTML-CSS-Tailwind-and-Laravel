@@ -10,12 +10,12 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('grades.reports') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">bar_chart</span>
                 Reports
             </a>
             <a href="{{ route('grades.create') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Add Grades
             </a>
@@ -24,8 +24,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -101,7 +101,7 @@
             <!-- Filter Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">filter_list</span>
                     Filter
                 </button>
@@ -133,8 +133,8 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                    <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                         {{ substr($grade->student->first_name, 0, 1) }}{{ substr($grade->student->last_name, 0, 1) }}
                                     </span>
                                 </div>
@@ -162,8 +162,8 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <span class="px-3 py-1 text-sm rounded-full 
-                                @if($grade->grade == 'A' || $grade->grade == 'A+') bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
-                                @elseif($grade->grade == 'B' || $grade->grade == 'B+') bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
+                                @if($grade->grade == 'A' || $grade->grade == 'A+') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
+                                @elseif($grade->grade == 'B' || $grade->grade == 'B+') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
                                 @elseif($grade->grade == 'C' || $grade->grade == 'C+') bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
                                 @else bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300
                                 @endif">
@@ -173,7 +173,7 @@
                         <td class="px-4 py-3 text-center">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('grades.edit', $grade) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                    title="Edit">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </a>

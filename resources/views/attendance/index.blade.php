@@ -10,12 +10,12 @@
         </div>
         <div class="mt-4 md:mt-0 flex flex-wrap gap-2">
             <a href="{{ route('attendance.reports') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2 transition">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2 transition">
                 <span class="material-symbols-outlined text-sm">bar_chart</span>
                 Reports
             </a>
             <a href="{{ route('attendance.daily-summary') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2 transition">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2 transition">
                 <span class="material-symbols-outlined text-sm">summarize</span>
                 Daily Summary
             </a>
@@ -24,8 +24,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -85,7 +85,7 @@
             <!-- Load Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Load Students
                 </button>
@@ -95,14 +95,14 @@
 
     @if($students)
     <!-- Quick Actions -->
-    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6">
+    <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044] rounded-lg p-4 mb-6">
         <div class="flex items-center justify-between">
-            <p class="text-sm text-blue-700 dark:text-blue-300">
+            <p class="text-sm text-[#a68558] dark:text-[#c9a87e]">
                 <strong>{{ $students->count() }}</strong> students loaded. Quick actions:
             </p>
             <div class="flex gap-2">
                 <button onclick="markAllAs('present')" 
-                        class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-sm">
+                        class="px-3 py-1 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded text-sm">
                     Mark All Present
                 </button>
                 <button onclick="markAllAs('absent')" 
@@ -146,8 +146,8 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                        <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                    <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                        <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                             {{ substr($student->first_name, 0, 1) }}{{ substr($student->last_name, 0, 1) }}
                                         </span>
                                     </div>
@@ -172,8 +172,8 @@
                                                name="attendance[{{ $index }}][status]" 
                                                value="present"
                                                {{ $currentStatus == 'present' ? 'checked' : '' }}
-                                               class="w-4 h-4 text-green-600">
-                                        <span class="ml-1 text-sm text-green-600">P</span>
+                                               class="w-4 h-4 text-[#3b9b9b]">
+                                        <span class="ml-1 text-sm text-[#3b9b9b]">P</span>
                                     </label>
                                     <label class="inline-flex items-center cursor-pointer">
                                         <input type="radio" 
@@ -196,8 +196,8 @@
                                                name="attendance[{{ $index }}][status]" 
                                                value="excused"
                                                {{ $currentStatus == 'excused' ? 'checked' : '' }}
-                                               class="w-4 h-4 text-blue-600">
-                                        <span class="ml-1 text-sm text-blue-600">E</span>
+                                               class="w-4 h-4 text-[#be9a6c]">
+                                        <span class="ml-1 text-sm text-[#be9a6c]">E</span>
                                     </label>
                                 </div>
                             </td>
@@ -219,13 +219,13 @@
                 <div class="flex items-center justify-between">
                     <div class="text-sm text-gray-600 dark:text-gray-400">
                         <strong>Legend:</strong> 
-                        <span class="text-green-600">P = Present</span> | 
+                        <span class="text-[#3b9b9b]">P = Present</span> | 
                         <span class="text-red-600">A = Absent</span> | 
                         <span class="text-yellow-600">L = Late</span> | 
-                        <span class="text-blue-600">E = Excused</span>
+                        <span class="text-[#be9a6c]">E = Excused</span>
                     </div>
                     <button type="submit" 
-                            class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                            class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                         <span class="material-symbols-outlined text-sm">save</span>
                         Save Attendance
                     </button>

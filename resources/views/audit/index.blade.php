@@ -47,7 +47,7 @@
             </div>
 
             <div class="flex items-end">
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
             </div>
@@ -94,8 +94,8 @@
                         <td class="px-6 py-4 whitespace-nowrap">
                             @php
                                 $actionColors = [
-                                    'create' => 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-                                    'update' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
+                                    'create' => 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]',
+                                    'update' => 'bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]',
                                     'delete' => 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
                                     'login' => 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
                                     'logout' => 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400',
@@ -114,7 +114,7 @@
                         </td>
                         <td class="px-6 py-4 text-right">
                             <a href="{{ route('audit.show', $log) }}" 
-                               class="text-blue-600 hover:text-blue-800 dark:text-blue-400">
+                               class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]">
                                 <span class="material-symbols-outlined text-sm">visibility</span>
                             </a>
                         </td>

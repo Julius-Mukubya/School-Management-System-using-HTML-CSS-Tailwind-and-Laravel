@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('audit.index') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('audit.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Audit Logs
         </a>
@@ -12,11 +12,11 @@
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
         <!-- Header -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-8 text-white">
+        <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-8 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-3xl font-bold mb-2">{{ ucfirst($auditLog->action) }} Action</h2>
-                    <div class="flex items-center gap-4 text-blue-100">
+                    <div class="flex items-center gap-4 text-[#e8dcc8]">
                         <div class="flex items-center gap-1">
                             <span class="material-symbols-outlined text-sm">person</span>
                             {{ $auditLog->user->name ?? 'System' }}
@@ -38,8 +38,8 @@
                     <p class="text-lg text-gray-800 dark:text-gray-100">
                         @php
                             $actionColors = [
-                                'create' => 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-                                'update' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
+                                'create' => 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]',
+                                'update' => 'bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]',
                                 'delete' => 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
                                 'login' => 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
                                 'logout' => 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400',
@@ -92,7 +92,7 @@
                     @if($auditLog->new_values)
                     <div>
                         <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">New Values</h4>
-                        <div class="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                        <div class="bg-[#e6f4f4] dark:bg-green-900/10 border border-[#99d6d6] dark:border-[#256565] rounded-lg p-4">
                             <pre class="text-sm text-gray-800 dark:text-gray-100 overflow-x-auto">{{ json_encode(json_decode($auditLog->new_values), JSON_PRETTY_PRINT) }}</pre>
                         </div>
                     </div>

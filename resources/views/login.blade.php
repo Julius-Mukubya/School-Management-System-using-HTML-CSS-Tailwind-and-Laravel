@@ -26,7 +26,7 @@
     <!-- Header -->
     <header class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
         <div class="container mx-auto flex justify-between items-center px-6 py-4">
-            <a href="/" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center gap-2">
+            <a href="/" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-[#be9a6c] dark:hover:text-[#be9a6c] transition-colors inline-flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
                 Back to Home
             </a>
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="w-full max-w-md">
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
                 <div class="flex items-center justify-center mb-6">
-                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center">
+                    <div class="w-16 h-16 bg-[#be9a6c] rounded-full flex items-center justify-center">
                         <span class="material-symbols-outlined text-4xl text-white">school</span>
                     </div>
                 </div>
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="relative">
                             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">email</span>
                             <input
-                                class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                                 id="email" name="email" placeholder="Enter your email" required type="email" value="{{ old('email') }}" />
                         </div>
                     </div>
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="relative">
                             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">lock</span>
                             <input
-                                class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                                 id="password" name="password" placeholder="Enter your password" required type="password" />
                             <button type="button" id="passwordToggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                                 <span class="material-symbols-outlined">visibility</span>
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="flex items-center justify-between">
                         <div class="flex items-center">
                             <input
-                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 dark:border-gray-600 rounded"
+                                class="h-4 w-4 text-[#be9a6c] focus:ring-[#be9a6c] border-gray-300 dark:border-gray-600 rounded"
                                 id="remember" name="remember" type="checkbox" />
                             <label class="ml-2 block text-sm text-gray-700 dark:text-gray-300" for="remember">
                                 Remember me
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     <div>
                         <button
-                            class="w-full flex justify-center items-center gap-2 py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all"
+                            class="w-full flex justify-center items-center gap-2 py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-[#be9a6c] hover:bg-[#a68558] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#be9a6c] transition-all"
                             type="submit">
                             <span class="material-symbols-outlined text-sm">login</span>
                             Sign In

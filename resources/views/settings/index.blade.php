@@ -8,8 +8,8 @@
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -33,7 +33,7 @@
                            name="school_name" 
                            id="school_name" 
                            value="{{ old('school_name', $settings['school_name']->setting_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('school_name')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -47,7 +47,7 @@
                     <textarea name="school_address" 
                               id="school_address" 
                               rows="3"
-                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">{{ old('school_address', $settings['school_address']->setting_value ?? '') }}</textarea>
+                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">{{ old('school_address', $settings['school_address']->setting_value ?? '') }}</textarea>
                     @error('school_address')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -61,7 +61,7 @@
                            name="school_phone" 
                            id="school_phone" 
                            value="{{ old('school_phone', $settings['school_phone']->setting_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('school_phone')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -75,7 +75,7 @@
                            name="school_email" 
                            id="school_email" 
                            value="{{ old('school_email', $settings['school_email']->setting_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('school_email')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -90,7 +90,7 @@
                            id="school_website" 
                            value="{{ old('school_website', $settings['school_website']->setting_value ?? '') }}"
                            placeholder="https://example.com"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('school_website')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -114,7 +114,7 @@
                            name="academic_year_start" 
                            id="academic_year_start" 
                            value="{{ old('academic_year_start', $settings['academic_year_start']->setting_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('academic_year_start')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -128,7 +128,7 @@
                            name="academic_year_end" 
                            id="academic_year_end" 
                            value="{{ old('academic_year_end', $settings['academic_year_end']->setting_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('academic_year_end')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -150,7 +150,7 @@
                     </label>
                     <select name="currency" 
                             id="currency" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                         <option value="UGX" {{ old('currency', $settings['currency']->setting_value ?? 'UGX') == 'UGX' ? 'selected' : '' }}>UGX - Ugandan Shilling</option>
                         <option value="USD" {{ old('currency', $settings['currency']->setting_value ?? '') == 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
                         <option value="EUR" {{ old('currency', $settings['currency']->setting_value ?? '') == 'EUR' ? 'selected' : '' }}>EUR - Euro</option>
@@ -167,7 +167,7 @@
                     </label>
                     <select name="timezone" 
                             id="timezone" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                         <option value="Africa/Kampala" {{ old('timezone', $settings['timezone']->setting_value ?? 'Africa/Kampala') == 'Africa/Kampala' ? 'selected' : '' }}>Africa/Kampala (EAT)</option>
                         <option value="Africa/Nairobi" {{ old('timezone', $settings['timezone']->setting_value ?? '') == 'Africa/Nairobi' ? 'selected' : '' }}>Africa/Nairobi (EAT)</option>
                         <option value="UTC" {{ old('timezone', $settings['timezone']->setting_value ?? '') == 'UTC' ? 'selected' : '' }}>UTC</option>
@@ -183,7 +183,7 @@
                     </label>
                     <select name="date_format" 
                             id="date_format" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                         <option value="Y-m-d" {{ old('date_format', $settings['date_format']->setting_value ?? 'Y-m-d') == 'Y-m-d' ? 'selected' : '' }}>YYYY-MM-DD (2025-11-08)</option>
                         <option value="d/m/Y" {{ old('date_format', $settings['date_format']->setting_value ?? '') == 'd/m/Y' ? 'selected' : '' }}>DD/MM/YYYY (08/11/2025)</option>
                         <option value="m/d/Y" {{ old('date_format', $settings['date_format']->setting_value ?? '') == 'm/d/Y' ? 'selected' : '' }}>MM/DD/YYYY (11/08/2025)</option>
@@ -199,7 +199,7 @@
                     </label>
                     <select name="time_format" 
                             id="time_format" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                         <option value="H:i" {{ old('time_format', $settings['time_format']->setting_value ?? 'H:i') == 'H:i' ? 'selected' : '' }}>24 Hour (14:30)</option>
                         <option value="h:i A" {{ old('time_format', $settings['time_format']->setting_value ?? '') == 'h:i A' ? 'selected' : '' }}>12 Hour (02:30 PM)</option>
                     </select>
@@ -213,7 +213,7 @@
         <!-- Save Button -->
         <div class="flex justify-end">
             <button type="submit" 
-                    class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                    class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">save</span>
                 Save Settings
             </button>

@@ -105,7 +105,7 @@
             <!-- Load Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Load Students
                 </button>
@@ -152,8 +152,8 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                        <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                    <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                        <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                             {{ substr($student->first_name, 0, 1) }}{{ substr($student->last_name, 0, 1) }}
                                         </span>
                                     </div>
@@ -209,7 +209,7 @@
                         A+ (90-100) | A (80-89) | B+ (70-79) | B (60-69) | C+ (50-59) | C (40-49) | D (30-39) | F (0-29)
                     </div>
                     <button type="submit" 
-                            class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+                            class="px-6 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                         <span class="material-symbols-outlined text-sm">save</span>
                         Save Grades
                     </button>

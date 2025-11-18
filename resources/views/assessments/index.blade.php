@@ -10,7 +10,7 @@
         </div>
         <div class="mt-4 md:mt-0">
             <a href="{{ route('assessments.create') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Create Assessment
             </a>
@@ -19,8 +19,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -78,7 +78,7 @@
             <!-- Filter Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">filter_list</span>
                     Filter
                 </button>
@@ -134,12 +134,12 @@
                         <td class="px-4 py-3 text-center">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('assessments.show', $assessment) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                    title="View">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
                                 <a href="{{ route('assessments.edit', $assessment) }}" 
-                                   class="text-green-600 hover:text-green-800 dark:text-green-400" 
+                                   class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Edit">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </a>

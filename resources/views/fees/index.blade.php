@@ -10,13 +10,13 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('fees.student-fees') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">group</span>
                 Student Fees
             </a>
             @can('fees.create')
             <a href="{{ route('fees.create') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Create Fee Structure
             </a>
@@ -26,8 +26,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -82,7 +82,7 @@
             <!-- Actions -->
             <div class="flex gap-2">
                 <button type="submit" 
-                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-1">
+                        class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-1">
                     <span class="material-symbols-outlined text-sm">search</span>
                     Filter
                 </button>
@@ -140,7 +140,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('fees.show', $fee) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" title="View Details">
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" title="View Details">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
                                 @can('fees.edit')
@@ -167,7 +167,7 @@
                     @empty
                     <tr>
                         <td colspan="7" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
-                            No fee structures found. <a href="{{ route('fees.create') }}" class="text-blue-600 hover:underline">Create your first fee structure</a>
+                            No fee structures found. <a href="{{ route('fees.create') }}" class="text-[#be9a6c] hover:underline">Create your first fee structure</a>
                         </td>
                     </tr>
                     @endforelse

@@ -19,7 +19,7 @@
                 Back to Student
             </a>
             <button onclick="window.print()" 
-                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                    class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">print</span>
                 Print Report
             </button>
@@ -41,7 +41,7 @@
                 </select>
             </div>
             <button type="submit" 
-                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                    class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">refresh</span>
                 Load Report
             </button>
@@ -53,8 +53,8 @@
         <div class="lg:col-span-1">
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <div class="flex flex-col items-center mb-4">
-                    <div class="w-20 h-20 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-3">
-                        <span class="text-3xl text-blue-600 dark:text-blue-300 font-bold">
+                    <div class="w-20 h-20 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center mb-3">
+                        <span class="text-3xl text-[#be9a6c] dark:text-[#c9a87e] font-bold">
                             {{ substr($student->first_name, 0, 1) }}{{ substr($student->last_name, 0, 1) }}
                         </span>
                     </div>
@@ -92,15 +92,15 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mt-6">
                 <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-4">Overall Performance</h3>
                 <div class="space-y-4">
-                    <div class="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <p class="text-sm text-blue-600 dark:text-blue-400 mb-1">Total Marks</p>
-                        <p class="text-2xl font-bold text-blue-700 dark:text-blue-300">
+                    <div class="text-center p-4 bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg">
+                        <p class="text-sm text-[#be9a6c] dark:text-[#be9a6c] mb-1">Total Marks</p>
+                        <p class="text-2xl font-bold text-[#a68558] dark:text-[#c9a87e]">
                             {{ $obtainedMarks }}/{{ $totalMarks }}
                         </p>
                     </div>
-                    <div class="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                        <p class="text-sm text-green-600 dark:text-green-400 mb-1">Percentage</p>
-                        <p class="text-2xl font-bold text-green-700 dark:text-green-300">
+                    <div class="text-center p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg">
+                        <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3] mb-1">Percentage</p>
+                        <p class="text-2xl font-bold text-[#2d7a7a] dark:text-[#66b3b3]">
                             {{ $percentage }}%
                         </p>
                     </div>
@@ -161,8 +161,8 @@
                                         $subjectPercentage = ($grade->marks_obtained / $grade->assessment->max_marks) * 100;
                                     @endphp
                                     <span class="font-semibold 
-                                        @if($subjectPercentage >= 75) text-green-600
-                                        @elseif($subjectPercentage >= 50) text-blue-600
+                                        @if($subjectPercentage >= 75) text-[#3b9b9b]
+                                        @elseif($subjectPercentage >= 50) text-[#be9a6c]
                                         @elseif($subjectPercentage >= 40) text-yellow-600
                                         @else text-red-600
                                         @endif">
@@ -171,8 +171,8 @@
                                 </td>
                                 <td class="px-4 py-3 text-center">
                                     <span class="px-3 py-1 text-sm rounded-full 
-                                        @if($grade->grade == 'A+' || $grade->grade == 'A') bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
-                                        @elseif($grade->grade == 'B+' || $grade->grade == 'B') bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
+                                        @if($grade->grade == 'A+' || $grade->grade == 'A') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
+                                        @elseif($grade->grade == 'B+' || $grade->grade == 'B') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
                                         @elseif($grade->grade == 'C+' || $grade->grade == 'C') bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
                                         @else bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300
                                         @endif">
@@ -198,12 +198,12 @@
                         </div>
                         <div>
                             <p class="text-sm text-gray-600 dark:text-gray-400">Average Score</p>
-                            <p class="text-xl font-bold text-blue-600">{{ $percentage }}%</p>
+                            <p class="text-xl font-bold text-[#be9a6c]">{{ $percentage }}%</p>
                         </div>
                         <div>
                             <p class="text-sm text-gray-600 dark:text-gray-400">Status</p>
                             <p class="text-xl font-bold 
-                                @if($percentage >= 40) text-green-600
+                                @if($percentage >= 40) text-[#3b9b9b]
                                 @else text-red-600
                                 @endif">
                                 @if($percentage >= 40) Pass @else Fail @endif
@@ -224,20 +224,20 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mt-6">
                 <h4 class="font-semibold text-gray-800 dark:text-gray-100 mb-4">Grading Scale</h4>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <div class="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                        <div class="text-lg font-bold text-green-600 dark:text-green-400">A+</div>
+                    <div class="text-center p-3 bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg">
+                        <div class="text-lg font-bold text-[#3b9b9b] dark:text-[#66b3b3]">A+</div>
                         <div class="text-xs text-gray-600 dark:text-gray-400">90-100%</div>
                     </div>
-                    <div class="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                        <div class="text-lg font-bold text-green-600 dark:text-green-400">A</div>
+                    <div class="text-center p-3 bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg">
+                        <div class="text-lg font-bold text-[#3b9b9b] dark:text-[#66b3b3]">A</div>
                         <div class="text-xs text-gray-600 dark:text-gray-400">80-89%</div>
                     </div>
-                    <div class="text-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <div class="text-lg font-bold text-blue-600 dark:text-blue-400">B+</div>
+                    <div class="text-center p-3 bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg">
+                        <div class="text-lg font-bold text-[#be9a6c] dark:text-[#be9a6c]">B+</div>
                         <div class="text-xs text-gray-600 dark:text-gray-400">70-79%</div>
                     </div>
-                    <div class="text-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <div class="text-lg font-bold text-blue-600 dark:text-blue-400">B</div>
+                    <div class="text-center p-3 bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg">
+                        <div class="text-lg font-bold text-[#be9a6c] dark:text-[#be9a6c]">B</div>
                         <div class="text-xs text-gray-600 dark:text-gray-400">60-69%</div>
                     </div>
                     <div class="text-center p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">

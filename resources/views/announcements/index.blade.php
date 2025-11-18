@@ -10,7 +10,7 @@
         </div>
         <div class="mt-4 md:mt-0">
             <a href="{{ route('announcements.create') }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 New Announcement
             </a>
@@ -19,8 +19,8 @@
 
     <!-- Success Message -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -46,7 +46,7 @@
                 </select>
             </div>
             <div class="flex items-end gap-2">
-                <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="flex-1 px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
                 <a href="{{ route('announcements.index') }}" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
@@ -64,14 +64,14 @@
                 <div class="flex items-start justify-between mb-3">
                     <span class="px-3 py-1 text-xs rounded-full 
                         @if($announcement->target_audience == 'all') bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300
-                        @elseif($announcement->target_audience == 'students') bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
-                        @elseif($announcement->target_audience == 'teachers') bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
+                        @elseif($announcement->target_audience == 'students') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
+                        @elseif($announcement->target_audience == 'teachers') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                         @else bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300
                         @endif">
                         {{ ucfirst($announcement->target_audience) }}
                     </span>
                     @if($announcement->is_active)
-                        <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                        <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                             Active
                         </span>
                     @else
@@ -102,7 +102,7 @@
 
                 <div class="flex items-center gap-2">
                     <a href="{{ route('announcements.show', $announcement) }}" 
-                       class="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-lg text-center">
+                       class="flex-1 px-3 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white text-sm rounded-lg text-center">
                         View Details
                     </a>
                     <a href="{{ route('announcements.edit', $announcement) }}" 

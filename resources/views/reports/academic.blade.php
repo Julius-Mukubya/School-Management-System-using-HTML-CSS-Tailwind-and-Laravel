@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('reports.index') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('reports.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Reports
         </a>
@@ -17,9 +17,9 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Average Grade</p>
-                    <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ number_format($averageGrade, 1) }}%</p>
+                    <p class="text-3xl font-bold text-[#be9a6c] dark:text-[#be9a6c]">{{ number_format($averageGrade, 1) }}%</p>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-blue-600 dark:text-blue-400">trending_up</span>
+                <span class="material-symbols-outlined text-4xl text-[#be9a6c] dark:text-[#be9a6c]">trending_up</span>
             </div>
         </div>
 
@@ -27,9 +27,9 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Total Grades</p>
-                    <p class="text-3xl font-bold text-green-600 dark:text-green-400">{{ $grades->total() }}</p>
+                    <p class="text-3xl font-bold text-[#3b9b9b] dark:text-[#66b3b3]">{{ $grades->total() }}</p>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-green-600 dark:text-green-400">assignment</span>
+                <span class="material-symbols-outlined text-4xl text-[#3b9b9b] dark:text-[#66b3b3]">assignment</span>
             </div>
         </div>
     </div>
@@ -56,7 +56,7 @@
                             {{ $student->first_name }} {{ $student->last_name }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="text-lg font-semibold text-green-600 dark:text-green-400">
+                            <span class="text-lg font-semibold text-[#3b9b9b] dark:text-[#66b3b3]">
                                 {{ number_format($student->average_marks, 1) }}%
                             </span>
                         </td>
@@ -82,7 +82,7 @@
                 </select>
             </div>
             <div class="flex items-end">
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                <button type="submit" class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                     Filter
                 </button>
             </div>

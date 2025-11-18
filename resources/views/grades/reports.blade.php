@@ -11,13 +11,13 @@
         <div class="mt-4 md:mt-0 flex gap-2">
             {{-- @if($reportData)
             <a href="{{ route('grades.export', request()->query()) }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">download</span>
                 Export CSV
             </a>
             @endif --}}
             <a href="{{ route('grades.index') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">grade</span>
                 Manage Grades
             </a>
@@ -90,7 +90,7 @@
             <!-- Generate Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">bar_chart</span>
                     Generate Report
                 </button>
@@ -107,11 +107,11 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Average Score</p>
-            <h3 class="text-2xl font-bold text-blue-600">{{ number_format($stats['average_score'], 2) }}%</h3>
+            <h3 class="text-2xl font-bold text-[#be9a6c]">{{ number_format($stats['average_score'], 2) }}%</h3>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Pass Rate</p>
-            <h3 class="text-2xl font-bold text-green-600">{{ number_format($stats['pass_rate'], 2) }}%</h3>
+            <h3 class="text-2xl font-bold text-[#3b9b9b]">{{ number_format($stats['pass_rate'], 2) }}%</h3>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">Fail Rate</p>
@@ -126,8 +126,8 @@
             @foreach($stats['grade_distribution'] as $grade => $count)
             <div class="text-center">
                 <div class="text-3xl font-bold 
-                    @if($grade == 'A+' || $grade == 'A') text-green-600
-                    @elseif($grade == 'B+' || $grade == 'B') text-blue-600
+                    @if($grade == 'A+' || $grade == 'A') text-[#3b9b9b]
+                    @elseif($grade == 'B+' || $grade == 'B') text-[#be9a6c]
                     @elseif($grade == 'C+' || $grade == 'C') text-yellow-600
                     @else text-red-600
                     @endif">
@@ -164,8 +164,8 @@
                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ $index + 1 }}</td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                    <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                         {{ substr($data['student']->first_name, 0, 1) }}{{ substr($data['student']->last_name, 0, 1) }}
                                     </span>
                                 </div>
@@ -182,8 +182,8 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <span class="font-semibold 
-                                @if($data['average_percentage'] >= 75) text-green-600
-                                @elseif($data['average_percentage'] >= 50) text-blue-600
+                                @if($data['average_percentage'] >= 75) text-[#3b9b9b]
+                                @elseif($data['average_percentage'] >= 50) text-[#be9a6c]
                                 @elseif($data['average_percentage'] >= 40) text-yellow-600
                                 @else text-red-600
                                 @endif">
@@ -192,8 +192,8 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <span class="px-3 py-1 text-sm rounded-full 
-                                @if($data['average_grade'] == 'A+' || $data['average_grade'] == 'A') bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
-                                @elseif($data['average_grade'] == 'B+' || $data['average_grade'] == 'B') bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
+                                @if($data['average_grade'] == 'A+' || $data['average_grade'] == 'A') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
+                                @elseif($data['average_grade'] == 'B+' || $data['average_grade'] == 'B') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
                                 @elseif($data['average_grade'] == 'C+' || $data['average_grade'] == 'C') bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
                                 @else bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300
                                 @endif">
@@ -202,11 +202,11 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             @if($data['average_percentage'] >= 75)
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                     Excellent
                                 </span>
                             @elseif($data['average_percentage'] >= 60)
-                                <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                     Good
                                 </span>
                             @elseif($data['average_percentage'] >= 40)
@@ -221,7 +221,7 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <a href="{{ route('students.show', $data['student']) }}" 
-                               class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                               class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                title="View Details">
                                 <span class="material-symbols-outlined text-sm">visibility</span>
                             </a>

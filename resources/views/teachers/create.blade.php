@@ -201,7 +201,7 @@
         <!-- Submit Buttons -->
         <div class="flex items-center gap-4">
             <button type="submit" 
-                    class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                    class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg">
                 Save Teacher
             </button>
             <a href="{{ route('teachers.index') }}" 

@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('expenses.index') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('expenses.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Expenses
         </a>
@@ -11,22 +11,22 @@
     </div>
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+        <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-6 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-2xl font-bold">{{ $expense->expense_category }}</h2>
-                    <p class="text-blue-100 mt-1">{{ $expense->date->format('F d, Y') }}</p>
+                    <p class="text-[#e8dcc8] mt-1">{{ $expense->date->format('F d, Y') }}</p>
                 </div>
                 <div class="text-right">
                     <p class="text-3xl font-bold">UGX {{ number_format($expense->amount, 0) }}</p>
                     @if($expense->status === 'pending')
                         <span class="px-3 py-1 text-sm rounded-full bg-yellow-500 text-white">Pending</span>
                     @elseif($expense->status === 'approved')
-                        <span class="px-3 py-1 text-sm rounded-full bg-green-500 text-white">Approved</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#3b9b9b] text-white">Approved</span>
                     @elseif($expense->status === 'rejected')
                         <span class="px-3 py-1 text-sm rounded-full bg-red-500 text-white">Rejected</span>
                     @else
-                        <span class="px-3 py-1 text-sm rounded-full bg-blue-500 text-white">Paid</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#be9a6c] text-white">Paid</span>
                     @endif
                 </div>
             </div>
@@ -86,7 +86,7 @@
             <div class="flex flex-wrap gap-3">
                 @can('expenses.edit')
                 <a href="{{ route('expenses.edit', $expense) }}" 
-                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit
                 </a>
@@ -98,7 +98,7 @@
                     @csrf
                     @method('PATCH')
                     <button type="submit" 
-                            class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+                            class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                         <span class="material-symbols-outlined text-sm">check_circle</span>
                         Approve
                     </button>

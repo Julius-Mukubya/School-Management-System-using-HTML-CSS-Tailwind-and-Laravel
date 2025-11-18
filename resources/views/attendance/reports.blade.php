@@ -11,13 +11,13 @@
         <div class="mt-4 md:mt-0 flex gap-2">
             @if($reportData)
             <a href="{{ route('attendance.export', request()->query()) }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">download</span>
                 Export CSV
             </a>
             @endif
             <a href="{{ route('attendance.index') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">fact_check</span>
                 Mark Attendance
             </a>
@@ -81,7 +81,7 @@
             <!-- Generate Button -->
             <div class="flex items-end">
                 <button type="submit" 
-                        class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        class="w-full px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-sm">bar_chart</span>
                     Generate Report
                 </button>
@@ -119,8 +119,8 @@
                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ $index + 1 }}</td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <span class="text-blue-600 dark:text-blue-300 text-xs font-semibold">
+                                <div class="w-8 h-8 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center">
+                                    <span class="text-[#be9a6c] dark:text-[#c9a87e] text-xs font-semibold">
                                         {{ substr($data['student']->first_name, 0, 1) }}{{ substr($data['student']->last_name, 0, 1) }}
                                     </span>
                                 </div>
@@ -136,7 +136,7 @@
                             {{ $data['total_days'] }}
                         </td>
                         <td class="px-4 py-3 text-center">
-                            <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                 {{ $data['present'] }}
                             </span>
                         </td>
@@ -151,13 +151,13 @@
                             </span>
                         </td>
                         <td class="px-4 py-3 text-center">
-                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                 {{ $data['excused'] }}
                             </span>
                         </td>
                         <td class="px-4 py-3 text-center">
                             @if($data['percentage'] >= 75)
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 font-semibold">
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3] font-semibold">
                                     {{ $data['percentage'] }}%
                                 </span>
                             @elseif($data['percentage'] >= 50)
@@ -172,7 +172,7 @@
                         </td>
                         <td class="px-4 py-3 text-center">
                             <a href="{{ route('attendance.student-history', $data['student']) }}" 
-                               class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                               class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                title="View History">
                                 <span class="material-symbols-outlined text-sm">history</span>
                             </a>

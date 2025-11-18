@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('library.index') }}" class="text-blue-600 hover:text-blue-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('library.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Library
         </a>
@@ -19,7 +19,7 @@
                 </div>
                 <div class="text-right">
                     @if($book->available > 0)
-                        <span class="px-3 py-1 text-sm rounded-full bg-green-500 text-white">Available</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#3b9b9b] text-white">Available</span>
                     @else
                         <span class="px-3 py-1 text-sm rounded-full bg-red-500 text-white">Out of Stock</span>
                     @endif
@@ -66,7 +66,7 @@
                 <div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Available Copies</p>
                     <p class="text-lg font-semibold text-gray-800 dark:text-gray-100">
-                        <span class="{{ $book->available > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400' }}">
+                        <span class="{{ $book->available > 0 ? 'text-[#3b9b9b] dark:text-[#66b3b3]' : 'text-red-600 dark:text-red-400' }}">
                             {{ $book->available }}
                         </span>
                     </p>
@@ -83,7 +83,7 @@
             <div class="flex flex-wrap gap-3">
                 @can('library.edit')
                 <a href="{{ route('library.edit', $book) }}" 
-                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Book
                 </a>
@@ -92,7 +92,7 @@
                 @can('library.issue')
                 @if($book->available > 0)
                 <a href="{{ route('library.issue-form') }}?book_id={{ $book->id }}" 
-                   class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">library_add</span>
                     Issue Book
                 </a>
@@ -147,7 +147,7 @@
                             @if($issue->due_date->isPast())
                                 <span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">Overdue</span>
                             @else
-                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">Active</span>
                             @endif
                         </td>
                     </tr>

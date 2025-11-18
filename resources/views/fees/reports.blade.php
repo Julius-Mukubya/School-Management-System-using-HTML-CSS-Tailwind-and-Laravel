@@ -10,12 +10,12 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('fees.student-fees') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
                 Back to Fees
             </a>
             <a href="{{ route('fees.export-payments', ['start_date' => $startDate, 'end_date' => $endDate]) }}" 
-               class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">download</span>
                 Export CSV
             </a>
@@ -46,7 +46,7 @@
             </div>
             <div class="flex gap-2">
                 <button type="submit" 
-                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">filter_alt</span>
                     Generate Report
                 </button>
@@ -86,7 +86,7 @@
                 @foreach($methodSummary as $method)
                 <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">
+                        <span class="material-symbols-outlined text-[#be9a6c] dark:text-[#be9a6c]">
                             @if($method->payment_method == 'cash')
                                 payments
                             @elseif($method->payment_method == 'mobile_money')
@@ -138,7 +138,7 @@
                             {{ $collection->transactions }}
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <p class="text-sm font-semibold text-green-600">
+                            <p class="text-sm font-semibold text-[#3b9b9b]">
                                 {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($collection->total) }}
                             </p>
                         </td>
@@ -148,7 +148,7 @@
                             @endphp
                             <div class="flex items-center justify-end gap-2">
                                 <div class="w-20 bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                    <div class="bg-green-600 h-2 rounded-full" style="width: {{ $percentage }}%"></div>
+                                    <div class="bg-[#3b9b9b] h-2 rounded-full" style="width: {{ $percentage }}%"></div>
                                 </div>
                                 <span class="text-xs text-gray-600 dark:text-gray-400">{{ number_format($percentage, 1) }}%</span>
                             </div>
@@ -169,7 +169,7 @@
                         <td class="px-4 py-3 text-right font-semibold text-gray-900 dark:text-gray-100">
                             {{ $classCollection->sum('transactions') }}
                         </td>
-                        <td class="px-4 py-3 text-right font-bold text-green-600">
+                        <td class="px-4 py-3 text-right font-bold text-[#3b9b9b]">
                             {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($classCollection->sum('total')) }}
                         </td>
                         <td class="px-4 py-3 text-right font-semibold text-gray-900 dark:text-gray-100">100%</td>
@@ -228,7 +228,7 @@
                                     {{ ucwords(str_replace('_', ' ', $collection->payment_method)) }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-right text-sm text-green-600 font-medium">
+                            <td class="px-4 py-3 text-right text-sm text-[#3b9b9b] font-medium">
                                 {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($collection->total) }}
                             </td>
                         </tr>
@@ -247,9 +247,9 @@
 
     <!-- Summary Statistics -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
-        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
+        <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg p-4 border border-[#d4b894] dark:border-[#8e7044]">
             <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-3xl">receipt_long</span>
+                <span class="material-symbols-outlined text-[#be9a6c] dark:text-[#be9a6c] text-3xl">receipt_long</span>
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Total Transactions</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -258,9 +258,9 @@
                 </div>
             </div>
         </div>
-        <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
+        <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-4 border border-[#99d6d6] dark:border-[#256565]">
             <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-3xl">trending_up</span>
+                <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3] text-3xl">trending_up</span>
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Average per Day</p>
                     <p class="text-xl font-bold text-gray-900 dark:text-gray-100">

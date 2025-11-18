@@ -15,17 +15,38 @@
         font-family: 'Inter', sans-serif;
     }
 
+    /* Brand Colors */
+    .bg-brand { background-color: #be9a6c; }
+    .bg-brand-dark { background-color: #a68558; }
+    .bg-brand-darker { background-color: #8e7044; }
+    .text-brand { color: #be9a6c; }
+    .text-brand-light { color: #d4b894; }
+    .border-brand { border-color: #be9a6c; }
+    .ring-brand { --tw-ring-color: #be9a6c; }
+    .focus\:ring-brand:focus { --tw-ring-color: #be9a6c; }
+    .focus\:border-brand:focus { border-color: #be9a6c; }
+    .hover\:bg-brand-dark:hover { background-color: #a68558; }
+    .hover\:text-brand-dark:hover { color: #a68558; }
+    
+    /* Teal Accent Colors */
+    .bg-teal { background-color: #3b9b9b; }
+    .bg-teal-dark { background-color: #2d7a7a; }
+    .text-teal { color: #3b9b9b; }
+    .text-teal-dark { color: #2d7a7a; }
+    .border-teal { border-color: #3b9b9b; }
+    .hover\:bg-teal-dark:hover { background-color: #2d7a7a; }
+
     ::-webkit-scrollbar {
         width: 8px;
     }
 
     ::-webkit-scrollbar-thumb {
-        background-color: rgba(100, 100, 100, 0.4);
+        background-color: rgba(190, 154, 108, 0.4);
         border-radius: 4px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background-color: rgba(100, 100, 100, 0.6);
+        background-color: rgba(190, 154, 108, 0.6);
     }
     </style>
     <script>
@@ -63,7 +84,7 @@
                 </button>
                 <!-- User Profile -->
                 <a href="{{ route('profile.show') }}" class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-full bg-[#be9a6c] flex items-center justify-center">
                         <span class="text-white font-semibold text-sm">
                             {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
                         </span>

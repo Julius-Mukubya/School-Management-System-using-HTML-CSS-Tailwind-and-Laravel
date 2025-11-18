@@ -25,7 +25,7 @@
                        type="email" 
                        name="email" 
                        value="{{ old('email', request()->email) }}"
-                       class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                       class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                        placeholder="Enter your email"
                        required 
                        autofocus />
@@ -42,7 +42,7 @@
                 <input id="password" 
                        type="password" 
                        name="password"
-                       class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                       class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                        placeholder="Enter new password"
                        required />
                 <button type="button" 
@@ -63,7 +63,7 @@
                 <input id="password_confirmation" 
                        type="password" 
                        name="password_confirmation"
-                       class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                       class="w-full pl-10 pr-12 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                        placeholder="Confirm new password"
                        required />
                 <button type="button" 
@@ -77,7 +77,7 @@
         <!-- Submit Button -->
         <div>
             <button type="submit"
-                    class="w-full flex justify-center items-center gap-2 py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                    class="w-full flex justify-center items-center gap-2 py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-[#be9a6c] hover:bg-[#a68558] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#be9a6c] transition-all">
                 <span class="material-symbols-outlined text-sm">lock_reset</span>
                 Reset Password
             </button>

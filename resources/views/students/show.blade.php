@@ -20,7 +20,7 @@
             </a>
             @can('students.edit')
             <a href="{{ route('students.edit', $student) }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">edit</span>
                 Edit
             </a>
@@ -30,8 +30,8 @@
 
     <!-- Success Message -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -41,8 +41,8 @@
             <!-- Profile Card -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <div class="flex flex-col items-center">
-                    <div class="w-24 h-24 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-4">
-                        <span class="text-4xl text-blue-600 dark:text-blue-300 font-bold">
+                    <div class="w-24 h-24 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center mb-4">
+                        <span class="text-4xl text-[#be9a6c] dark:text-[#c9a87e] font-bold">
                             {{ substr($student->first_name, 0, 1) }}{{ substr($student->last_name, 0, 1) }}
                         </span>
                     </div>
@@ -54,7 +54,7 @@
                     </p>
                     <div class="mt-3">
                         @if($student->status == 'active')
-                            <span class="px-3 py-1 text-sm rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                            <span class="px-3 py-1 text-sm rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                 Active
                             </span>
                         @else
@@ -140,7 +140,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
                     <p class="text-sm text-gray-500 dark:text-gray-400">Attendance Rate</p>
-                    <h3 class="text-2xl font-bold text-green-600 mt-1">
+                    <h3 class="text-2xl font-bold text-[#3b9b9b] mt-1">
                         {{ $stats['attendance_percentage'] }}%
                     </h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -149,7 +149,7 @@
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
                     <p class="text-sm text-gray-500 dark:text-gray-400">Total Fees</p>
-                    <h3 class="text-2xl font-bold text-blue-600 mt-1">
+                    <h3 class="text-2xl font-bold text-[#be9a6c] mt-1">
                         {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($stats['total_fees']) }}
                     </h3>
                 </div>
@@ -208,7 +208,7 @@
                                     </td>
                                     <td class="px-4 py-2">
                                         @if($attendance->status == 'present')
-                                            <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                            <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                                 Present
                                             </span>
                                         @elseif($attendance->status == 'absent')
@@ -220,7 +220,7 @@
                                                 Late
                                             </span>
                                         @else
-                                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                                 {{ ucfirst($attendance->status) }}
                                             </span>
                                         @endif
@@ -267,7 +267,7 @@
                                         {{ $grade->marks_obtained }}/{{ $grade->assessment->max_marks }}
                                     </td>
                                     <td class="px-4 py-2">
-                                        <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                                        <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]">
                                             {{ $grade->grade ?? '-' }}
                                         </span>
                                     </td>
@@ -307,7 +307,7 @@
                                     <td class="px-4 py-2 text-gray-800 dark:text-gray-100">
                                         {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount) }}
                                     </td>
-                                    <td class="px-4 py-2 text-green-600">
+                                    <td class="px-4 py-2 text-[#3b9b9b]">
                                         {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount_paid) }}
                                     </td>
                                     <td class="px-4 py-2 text-red-600">
@@ -315,7 +315,7 @@
                                     </td>
                                     <td class="px-4 py-2">
                                         @if($fee->status == 'paid')
-                                            <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                            <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]">
                                                 Paid
                                             </span>
                                         @elseif($fee->status == 'partial')
@@ -398,7 +398,7 @@
         
         // Remove active class from all buttons
         document.querySelectorAll('.tab-button').forEach(btn => {
-            btn.classList.remove('active', 'border-blue-500', 'text-blue-600');
+            btn.classList.remove('active', 'border-[#be9a6c]', 'text-[#be9a6c]');
             btn.classList.add('border-transparent', 'text-gray-500');
         });
         
@@ -407,12 +407,12 @@
         
         // Add active class to clicked button
         const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
-        activeBtn.classList.add('active', 'border-blue-500', 'text-blue-600');
+        activeBtn.classList.add('active', 'border-[#be9a6c]', 'text-[#be9a6c]');
         activeBtn.classList.remove('border-transparent', 'text-gray-500');
     }
 
     // Set initial active state
-    document.querySelector('.tab-button.active').classList.add('border-blue-500', 'text-blue-600');
+    document.querySelector('.tab-button.active').classList.add('border-[#be9a6c]', 'text-[#be9a6c]');
 </script>
 @endpush
 @endsection

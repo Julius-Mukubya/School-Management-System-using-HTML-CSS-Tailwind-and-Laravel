@@ -15,7 +15,7 @@
                 Back
             </a>
             <a href="{{ route('grades.edit', $grade) }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">edit</span>
                 Edit
             </a>
@@ -28,8 +28,8 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-4">Student Information</h3>
                 <div class="flex flex-col items-center mb-4">
-                    <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-3">
-                        <span class="text-2xl text-blue-600 dark:text-blue-300 font-bold">
+                    <div class="w-16 h-16 rounded-full bg-[#e8dcc8] dark:bg-[#7a5f3a] flex items-center justify-center mb-3">
+                        <span class="text-2xl text-[#be9a6c] dark:text-[#c9a87e] font-bold">
                             {{ substr($grade->student->first_name, 0, 1) }}{{ substr($grade->student->last_name, 0, 1) }}
                         </span>
                     </div>
@@ -107,19 +107,19 @@
 
                 <!-- Score Card -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 text-center">
-                        <p class="text-sm text-blue-600 dark:text-blue-400 mb-1">Marks Obtained</p>
-                        <p class="text-3xl font-bold text-blue-700 dark:text-blue-300">
+                    <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044] rounded-lg p-4 text-center">
+                        <p class="text-sm text-[#be9a6c] dark:text-[#be9a6c] mb-1">Marks Obtained</p>
+                        <p class="text-3xl font-bold text-[#a68558] dark:text-[#c9a87e]">
                             {{ $grade->marks_obtained }}
                         </p>
-                        <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                        <p class="text-xs text-[#be9a6c] dark:text-[#be9a6c] mt-1">
                             out of {{ $grade->assessment->max_marks }}
                         </p>
                     </div>
 
-                    <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 text-center">
-                        <p class="text-sm text-green-600 dark:text-green-400 mb-1">Grade</p>
-                        <p class="text-3xl font-bold text-green-700 dark:text-green-300">
+                    <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg p-4 text-center">
+                        <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3] mb-1">Grade</p>
+                        <p class="text-3xl font-bold text-[#2d7a7a] dark:text-[#66b3b3]">
                             {{ $grade->grade ?? '-' }}
                         </p>
                     </div>
@@ -141,23 +141,23 @@
                 @endif
 
                 <!-- Grading Scale -->
-                <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                    <h4 class="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-3">Grading Scale</h4>
+                <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044] rounded-lg p-4">
+                    <h4 class="text-sm font-semibold text-[#8e7044] dark:text-[#c9a87e] mb-3">Grading Scale</h4>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div class="text-center">
-                            <div class="text-lg font-bold text-green-600 dark:text-green-400">A+</div>
+                            <div class="text-lg font-bold text-[#3b9b9b] dark:text-[#66b3b3]">A+</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">90-100%</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-lg font-bold text-green-600 dark:text-green-400">A</div>
+                            <div class="text-lg font-bold text-[#3b9b9b] dark:text-[#66b3b3]">A</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">80-89%</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-lg font-bold text-blue-600 dark:text-blue-400">B+</div>
+                            <div class="text-lg font-bold text-[#be9a6c] dark:text-[#be9a6c]">B+</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">70-79%</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-lg font-bold text-blue-600 dark:text-blue-400">B</div>
+                            <div class="text-lg font-bold text-[#be9a6c] dark:text-[#be9a6c]">B</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">60-69%</div>
                         </div>
                         <div class="text-center">

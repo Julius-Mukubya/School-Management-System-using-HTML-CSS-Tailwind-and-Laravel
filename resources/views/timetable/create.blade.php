@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('timetable.index') }}" class="text-indigo-600 hover:text-indigo-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('timetable.index') }}" class="text-[#be9a6c] hover:text-[#a68558] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Timetable
         </a>
@@ -22,7 +22,7 @@
                     </label>
                     <select name="class_id" 
                             id="class_id" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                             required>
                         <option value="">Select Class</option>
                         @foreach($classes as $class)
@@ -42,7 +42,7 @@
                     </label>
                     <select name="section_id" 
                             id="section_id" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                             required>
                         <option value="">Select Stream</option>
                         @foreach($sections as $section)
@@ -62,7 +62,7 @@
                     </label>
                     <select name="subject_id" 
                             id="subject_id" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                             required>
                         <option value="">Select Subject</option>
                         @foreach($subjects as $subject)
@@ -82,7 +82,7 @@
                     </label>
                     <select name="teacher_id" 
                             id="teacher_id" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                             required>
                         <option value="">Select Teacher</option>
                         @foreach($teachers as $teacher)
@@ -102,7 +102,7 @@
                     </label>
                     <select name="day_of_week" 
                             id="day_of_week" 
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                             required>
                         <option value="">Select Day</option>
                         @foreach($days as $day)
@@ -125,7 +125,7 @@
                            id="room" 
                            value="{{ old('room') }}"
                            placeholder="e.g., Room 101"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100">
                     @error('room')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -139,7 +139,7 @@
                            name="start_time" 
                            id="start_time" 
                            value="{{ old('start_time') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('start_time')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -154,7 +154,7 @@
                            name="end_time" 
                            id="end_time" 
                            value="{{ old('end_time') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#be9a6c] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('end_time')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -164,7 +164,7 @@
 
             <div class="flex gap-3 mt-6">
                 <button type="submit" 
-                        class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Create Period
                 </button>

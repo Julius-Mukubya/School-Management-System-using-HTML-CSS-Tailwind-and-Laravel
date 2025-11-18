@@ -10,7 +10,7 @@
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
             <a href="{{ route('fees.student-fees') }}" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+               class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">arrow_back</span>
                 Back to Fees
             </a>
@@ -24,8 +24,8 @@
 
     <!-- Success/Error Messages -->
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
@@ -81,7 +81,7 @@
             <!-- Actions -->
             <div class="flex items-end gap-2">
                 <button type="submit" 
-                        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-1">
+                        class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-1">
                     <span class="material-symbols-outlined text-sm">filter_list</span>
                     Apply Filters
                 </button>
@@ -132,7 +132,7 @@
                                         {{ $fee->student->admission_number }}
                                     </p>
                                     @if($fee->student->parent_phone)
-                                    <p class="text-xs text-blue-600 dark:text-blue-400">
+                                    <p class="text-xs text-[#be9a6c] dark:text-[#be9a6c]">
                                         📞 {{ $fee->student->parent_phone }}
                                     </p>
                                     @endif
@@ -151,7 +151,7 @@
                         <td class="px-4 py-3 text-right text-sm font-medium text-gray-900 dark:text-gray-100">
                             {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount) }}
                         </td>
-                        <td class="px-4 py-3 text-right text-sm font-medium text-green-600">
+                        <td class="px-4 py-3 text-right text-sm font-medium text-[#3b9b9b]">
                             {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($fee->amount_paid) }}
                         </td>
                         <td class="px-4 py-3 text-right">
@@ -177,12 +177,12 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('fees.payment-form', $fee->student) }}" 
-                                   class="text-green-600 hover:text-green-800 dark:text-green-400" 
+                                   class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Record Payment">
                                     <span class="material-symbols-outlined text-sm">payments</span>
                                 </a>
                                 <a href="{{ route('students.show', $fee->student) }}" 
-                                   class="text-blue-600 hover:text-blue-800 dark:text-blue-400" 
+                                   class="text-[#be9a6c] hover:text-[#8e7044] dark:text-[#be9a6c]" 
                                    title="View Student">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
@@ -200,7 +200,7 @@
                     <tr>
                         <td colspan="10" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                             <div class="flex flex-col items-center justify-center">
-                                <span class="material-symbols-outlined text-6xl text-green-500 mb-3">check_circle</span>
+                                <span class="material-symbols-outlined text-6xl text-[#3b9b9b] mb-3">check_circle</span>
                                 <p class="text-lg font-medium">No fee defaulters found!</p>
                                 <p class="text-sm">All students are up to date with their payments.</p>
                             </div>

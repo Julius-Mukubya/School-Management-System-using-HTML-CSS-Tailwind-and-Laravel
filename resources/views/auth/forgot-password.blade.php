@@ -5,8 +5,8 @@
 
     <!-- Session Status -->
     @if (session('status'))
-        <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <p class="text-green-700 dark:text-green-300 text-sm">{{ session('status') }}</p>
+        <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+            <p class="text-[#2d7a7a] dark:text-[#66b3b3] text-sm">{{ session('status') }}</p>
         </div>
     @endif
 
@@ -33,7 +33,7 @@
                        type="email" 
                        name="email" 
                        value="{{ old('email') }}"
-                       class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                       class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-[#be9a6c] focus:border-[#be9a6c]"
                        placeholder="Enter your email"
                        required 
                        autofocus />
@@ -49,7 +49,7 @@
             </a>
             
             <button type="submit"
-                    class="flex justify-center items-center gap-2 py-2 px-6 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                    class="flex justify-center items-center gap-2 py-2 px-6 border border-transparent text-sm font-medium rounded-lg text-white bg-[#be9a6c] hover:bg-[#a68558] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#be9a6c] transition-all">
                 <span class="material-symbols-outlined text-sm">send</span>
                 Email Reset Link
             </button>

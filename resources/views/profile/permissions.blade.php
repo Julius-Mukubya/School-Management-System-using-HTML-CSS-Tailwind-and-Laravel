@@ -16,8 +16,8 @@
                 @if(auth()->user()->roles->first())
                     <span class="px-4 py-2 text-sm font-semibold rounded-lg 
                         @if(auth()->user()->hasRole('Super Admin')) bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300
-                        @elseif(auth()->user()->hasRole('Admin')) bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300
-                        @elseif(auth()->user()->hasRole('Teacher')) bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300
+                        @elseif(auth()->user()->hasRole('Admin')) bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
+                        @elseif(auth()->user()->hasRole('Teacher')) bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                         @elseif(auth()->user()->hasRole('Student')) bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
                         @elseif(auth()->user()->hasRole('Bursar')) bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300
                         @else bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300
@@ -57,7 +57,7 @@
                         <ul class="space-y-1">
                             @foreach($perms as $permission)
                                 <li class="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-xs text-green-500">check_circle</span>
+                                    <span class="material-symbols-outlined text-xs text-[#3b9b9b]">check_circle</span>
                                     {{ $permission->description }}
                                 </li>
                             @endforeach

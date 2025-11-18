@@ -8,13 +8,13 @@
     </div>
 
     @if(session('success'))
-    <div class="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-        <p class="text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    <div class="mb-4 p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg">
+        <p class="text-[#2d7a7a] dark:text-[#66b3b3]">{{ session('success') }}</p>
     </div>
     @endif
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden mb-6">
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-8 text-white">
+        <div class="bg-gradient-to-r from-[#be9a6c] to-[#a68558] p-8 text-white">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center">
@@ -22,12 +22,12 @@
                     </div>
                     <div>
                         <h2 class="text-3xl font-bold mb-1">{{ $user->username }}</h2>
-                        <p class="text-blue-100">{{ $user->email }}</p>
+                        <p class="text-[#e8dcc8]">{{ $user->email }}</p>
                     </div>
                 </div>
                 <div>
                     @if($user->status === 'active')
-                        <span class="px-4 py-2 bg-green-500 text-white rounded-full text-sm">Active</span>
+                        <span class="px-4 py-2 bg-[#3b9b9b] text-white rounded-full text-sm">Active</span>
                     @elseif($user->status === 'suspended')
                         <span class="px-4 py-2 bg-red-500 text-white rounded-full text-sm">Suspended</span>
                     @else
@@ -64,7 +64,7 @@
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">My Roles</h3>
                 <div class="flex flex-wrap gap-2">
                     @forelse($user->roles as $role)
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 rounded-lg">
+                        <span class="px-4 py-2 bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c] rounded-lg">
                             {{ $role->role_name }}
                         </span>
                     @empty
@@ -81,7 +81,7 @@
                     @endphp
                     @forelse($permissions as $permission)
                         <div class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                            <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-sm">check_circle</span>
+                            <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3] text-sm">check_circle</span>
                             {{ $permission->permission_name }}
                         </div>
                     @empty
@@ -92,7 +92,7 @@
 
             <div class="flex gap-3 mt-8">
                 <a href="{{ route('profile.edit') }}" 
-                   class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Profile
                 </a>

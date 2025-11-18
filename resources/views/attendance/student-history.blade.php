@@ -22,7 +22,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500">Present</p>
-            <h3 class="text-2xl font-bold text-green-600">{{ $stats['present'] }}</h3>
+            <h3 class="text-2xl font-bold text-[#3b9b9b]">{{ $stats['present'] }}</h3>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500">Absent</p>
@@ -30,7 +30,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <p class="text-sm text-gray-500">Attendance Rate</p>
-            <h3 class="text-2xl font-bold text-blue-600">{{ $stats['percentage'] }}%</h3>
+            <h3 class="text-2xl font-bold text-[#be9a6c]">{{ $stats['percentage'] }}%</h3>
         </div>
     </div>
 
@@ -51,13 +51,13 @@
                     <td class="px-4 py-3">{{ $record->date->format('M d, Y') }}</td>
                     <td class="px-4 py-3 text-center">
                         @if($record->status == 'present')
-                            <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Present</span>
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#cce9e9] text-[#256565]">Present</span>
                         @elseif($record->status == 'absent')
                             <span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800">Absent</span>
                         @elseif($record->status == 'late')
                             <span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800">Late</span>
                         @else
-                            <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">Excused</span>
+                            <span class="px-2 py-1 text-xs rounded-full bg-[#e8dcc8] text-[#8e7044]">Excused</span>
                         @endif
                     </td>
                     <td class="px-4 py-3">{{ $record->remarks ?? '-' }}</td>
