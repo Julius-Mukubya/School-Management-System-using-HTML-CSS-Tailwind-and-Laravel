@@ -68,7 +68,7 @@
         <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Sections</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Streams</p>
                     <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
                         {{ number_format($stats['total_classes']) }}
                     </h3>

@@ -74,7 +74,7 @@
                         </span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-500 dark:text-gray-400">Section:</span>
+                        <span class="text-gray-500 dark:text-gray-400">Stream:</span>
                         <span class="font-medium text-gray-800 dark:text-gray-100">
                             {{ $student->section->section_name ?? 'N/A' }}
                         </span>

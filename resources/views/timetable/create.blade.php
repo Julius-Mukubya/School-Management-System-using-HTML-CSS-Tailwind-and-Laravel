@@ -38,13 +38,13 @@
 
                 <div>
                     <label for="section_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Section <span class="text-red-500">*</span>
+                        Stream <span class="text-red-500">*</span>
                     </label>
                     <select name="section_id" 
                             id="section_id" 
                             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-100"
                             required>
-                        <option value="">Select Section</option>
+                        <option value="">Select Stream</option>
                         @foreach($sections as $section)
                             <option value="{{ $section->id }}" {{ old('section_id') == $section->id ? 'selected' : '' }}>
                                 {{ $section->section_name }}

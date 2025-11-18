@@ -35,7 +35,7 @@
     </div>
     @endif
 
-    <!-- Filter Section -->
+    <!-- Filter Stream -->
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
         <form method="GET" action="{{ route('attendance.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <!-- Date -->
@@ -64,14 +64,14 @@
                 </select>
             </div>
 
-            <!-- Section -->
+            <!-- Stream -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Section</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stream</label>
                 <select name="section_id" 
                         id="section_id"
                         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">Select Section</option>
-                    <option value="all" {{ $selectedSection == 'all' ? 'selected' : '' }}>All Sections</option>
+                    <option value="">Select Stream</option>
+                    <option value="all" {{ $selectedSection == 'all' ? 'selected' : '' }}>All Streams</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" 
                                 data-class-id="{{ $section->class_id }}"
@@ -128,7 +128,7 @@
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">#</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Student</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Admission No.</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Class/Section</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Class/Stream</th>
                             <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Status</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Remarks</th>
                         </tr>
@@ -238,36 +238,36 @@
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
         <span class="material-symbols-outlined text-6xl text-gray-400 mb-4">group</span>
         <p class="text-gray-500 dark:text-gray-400 mb-2">No students loaded</p>
-        <p class="text-sm text-gray-400 dark:text-gray-500">Please select a date, class, and section to mark attendance</p>
+        <p class="text-sm text-gray-400 dark:text-gray-500">Please select a date, class, and Stream to mark attendance</p>
     </div>
     @endif
 </div>
 
 @push('scripts')
 <script>
-    // Filter sections by class
+    // Filter Streams by class
     document.getElementById('class_id')?.addEventListener('change', function() {
         const classId = this.value;
         const sectionSelect = document.getElementById('section_id');
-        const sections = sectionSelect.querySelectorAll('option');
+        const Streams = sectionSelect.querySelectorAll('option');
         
-        // If "All Classes" is selected, show "All Sections" and hide individual sections
+        // If "All Classes" is selected, show "All Streams" and hide individual Streams
         if (classId === 'all') {
             sectionSelect.value = 'all';
-            sections.forEach(option => {
+            Streams.forEach(option => {
                 if (option.value === '' || option.value === 'all') {
                     option.style.display = 'block';
                 } else {
                     option.style.display = 'none';
                 }
             });
-            // Lock section to "All Sections"
+            // Lock Stream to "All Streams"
             sectionSelect.disabled = true;
         } else {
             sectionSelect.disabled = false;
             sectionSelect.value = '';
             
-            sections.forEach(option => {
+            Streams.forEach(option => {
                 if (option.value === '' || option.value === 'all') {
                     option.style.display = 'block';
                 } else if (!classId) {

@@ -36,7 +36,7 @@
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
                     <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $sectionCount }}</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Sections</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Streams</p>
                 </div>
                 <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 text-center">
                     <p class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">{{ $class->created_at->format('Y') }}</p>
@@ -64,15 +64,15 @@
         </div>
     </div>
 
-    <!-- Sections List -->
-    @if($class->sections->count() > 0)
+    <!-- Streams List -->
+    @if($class->Streams->count() > 0)
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden mb-6">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Sections</h3>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Streams</h3>
         </div>
         <div class="p-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                @foreach($class->sections as $section)
+                @foreach($class->Streams as $section)
                 <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                     <h4 class="font-semibold text-gray-800 dark:text-gray-100">{{ $section->section_name }}</h4>
                     <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -97,7 +97,7 @@
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Admission No</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Name</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Section</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Stream</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Status</th>
                     </tr>
                 </thead>

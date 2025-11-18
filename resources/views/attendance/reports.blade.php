@@ -61,13 +61,13 @@
                 </select>
             </div>
 
-            <!-- Section -->
+            <!-- Stream -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Section</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stream</label>
                 <select name="section_id" 
                         id="report_section_id"
                         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">Select Section</option>
+                    <option value="">Select Stream</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" 
                                 data-class-id="{{ $section->class_id }}"
@@ -188,22 +188,22 @@
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
         <span class="material-symbols-outlined text-6xl text-gray-400 mb-4">bar_chart</span>
         <p class="text-gray-500 dark:text-gray-400 mb-2">No report generated</p>
-        <p class="text-sm text-gray-400 dark:text-gray-500">Please select date range, class, and section to generate attendance report</p>
+        <p class="text-sm text-gray-400 dark:text-gray-500">Please select date range, class, and Stream to generate attendance report</p>
     </div>
     @endif
 </div>
 
 @push('scripts')
 <script>
-    // Filter sections by class
+    // Filter Streams by class
     document.getElementById('report_class_id')?.addEventListener('change', function() {
         const classId = this.value;
         const sectionSelect = document.getElementById('report_section_id');
-        const sections = sectionSelect.querySelectorAll('option');
+        const Streams = sectionSelect.querySelectorAll('option');
         
         sectionSelect.value = '';
         
-        sections.forEach(option => {
+        Streams.forEach(option => {
             if (option.value === '') {
                 option.style.display = 'block';
             } else if (!classId) {

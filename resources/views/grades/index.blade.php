@@ -35,7 +35,7 @@
     </div>
     @endif
 
-    <!-- Filter Section -->
+    <!-- Filter Stream -->
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
         <form method="GET" action="{{ route('grades.index') }}" class="grid grid-cols-1 md:grid-cols-5 gap-4">
             <!-- Class -->
@@ -53,13 +53,13 @@
                 </select>
             </div>
 
-            <!-- Section -->
+            <!-- Stream -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Section</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stream</label>
                 <select name="section_id" 
                         id="section_id"
                         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">Select Section</option>
+                    <option value="">Select Stream</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" 
                                 data-class-id="{{ $section->class_id }}"
@@ -117,7 +117,7 @@
                     <tr>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">#</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Student</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Class/Section</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Class/Stream</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Subject</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Assessment</th>
                         <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Marks</th>
@@ -216,15 +216,15 @@
 
 @push('scripts')
 <script>
-    // Filter sections by class
+    // Filter Streams by class
     document.getElementById('class_id')?.addEventListener('change', function() {
         const classId = this.value;
         const sectionSelect = document.getElementById('section_id');
-        const sections = sectionSelect.querySelectorAll('option');
+        const Streams = sectionSelect.querySelectorAll('option');
         
         sectionSelect.value = '';
         
-        sections.forEach(option => {
+        Streams.forEach(option => {
             if (option.value === '') {
                 option.style.display = 'block';
             } else if (!classId) {

@@ -36,7 +36,7 @@
             <tr>
                 <td><strong>Class:</strong></td>
                 <td>{{ $payment->student->class->class_name }}</td>
-                <td><strong>Section:</strong></td>
+                <td><strong>Stream:</strong></td>
                 <td>{{ $payment->student->section->section_name }}</td>
             </tr>
             <tr>

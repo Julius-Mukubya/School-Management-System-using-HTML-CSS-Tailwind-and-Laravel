@@ -169,16 +169,16 @@
                     @enderror
                 </div>
 
-                <!-- Section -->
+                <!-- Stream -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Section <span class="text-red-500">*</span>
+                        Stream <span class="text-red-500">*</span>
                     </label>
                     <select name="section_id" 
                             id="section_id"
                             class="w-full px-3 py-2 border rounded-lg @error('section_id') border-red-500 @enderror"
                             required>
-                        <option value="">Select Section</option>
+                        <option value="">Select Stream</option>
                         @foreach($sections as $section)
                             <option value="{{ $section->id }}" 
                                     data-class="{{ $section->class_id }}"

@@ -63,12 +63,12 @@
                 </select>
             </div>
 
-            <!-- Section Filter -->
+            <!-- Stream Filter -->
             <div>
                 <select name="section_id" 
                         id="filter_section_id"
                         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">All Sections</option>
+                    <option value="">All Streams</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" 
                                 data-class-id="{{ $section->class_id }}"
@@ -151,7 +151,7 @@
                             Class
                         </th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">
-                            Section
+                            Stream
                         </th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">
                             Gender
@@ -291,29 +291,29 @@
 
 @push('scripts')
 <script>
-    // Filter sections by selected class
+    // Filter Streams by selected class
     function filterSections() {
         const classId = document.getElementById('filter_class_id').value;
         const sectionSelect = document.getElementById('filter_section_id');
-        const sections = sectionSelect.querySelectorAll('option');
+        const Streams = sectionSelect.querySelectorAll('option');
         
-        sections.forEach(option => {
+        Streams.forEach(option => {
             if (option.value === '') {
-                // Always show "All Sections" option
+                // Always show "All Streams" option
                 option.style.display = 'block';
             } else if (!classId) {
-                // If no class selected, show all sections
+                // If no class selected, show all Streams
                 option.style.display = 'block';
             } else if (option.dataset.classId == classId) {
-                // Show sections that match selected class
+                // Show Streams that match selected class
                 option.style.display = 'block';
             } else {
-                // Hide sections that don't match
+                // Hide Streams that don't match
                 option.style.display = 'none';
             }
         });
         
-        // If current selected section is now hidden, reset to "All Sections"
+        // If current selected Stream is now hidden, reset to "All Streams"
         const currentOption = sectionSelect.options[sectionSelect.selectedIndex];
         if (currentOption && currentOption.style.display === 'none') {
             sectionSelect.value = '';
@@ -323,7 +323,7 @@
     // Attach event listener
     document.getElementById('filter_class_id')?.addEventListener('change', filterSections);
 
-    // Run on page load to filter sections based on selected class (if any)
+    // Run on page load to filter Streams based on selected class (if any)
     document.addEventListener('DOMContentLoaded', function() {
         const classId = document.getElementById('filter_class_id')?.value;
         if (classId) {

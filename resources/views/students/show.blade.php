@@ -117,7 +117,7 @@
                         </p>
                     </div>
                     <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Section</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Stream</p>
                         <p class="text-sm font-medium text-gray-800 dark:text-gray-100">
                             {{ $student->section->section_name ?? 'N/A' }}
                         </p>

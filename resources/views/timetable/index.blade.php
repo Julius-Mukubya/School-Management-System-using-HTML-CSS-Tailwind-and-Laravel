@@ -35,9 +35,9 @@
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Section</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Stream</label>
                 <select name="section_id" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">All Sections</option>
+                    <option value="">All Streams</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" {{ request('section_id') == $section->id ? 'selected' : '' }}>
                             {{ $section->section_name }}

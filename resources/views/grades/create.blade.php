@@ -46,13 +46,13 @@
                 </select>
             </div>
 
-            <!-- Section -->
+            <!-- Stream -->
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Section</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stream</label>
                 <select name="section_id" 
                         id="section_id"
                         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-gray-100">
-                    <option value="">All Sections</option>
+                    <option value="">All Streams</option>
                     @foreach($sections as $section)
                         <option value="{{ $section->id }}" 
                                 data-class-id="{{ $section->class_id }}"
@@ -222,15 +222,15 @@
 
 @push('scripts')
 <script>
-    // Filter sections by class
+    // Filter Streams by class
     document.getElementById('class_id')?.addEventListener('change', function() {
         const classId = this.value;
         const sectionSelect = document.getElementById('section_id');
-        const sections = sectionSelect.querySelectorAll('option');
+        const Streams = sectionSelect.querySelectorAll('option');
         
         sectionSelect.value = '';
         
-        sections.forEach(option => {
+        Streams.forEach(option => {
             if (option.value === '') {
                 option.style.display = 'block';
             } else if (!classId) {

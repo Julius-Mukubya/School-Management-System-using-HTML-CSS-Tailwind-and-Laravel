@@ -170,7 +170,7 @@
                                     {{ $assignment->subject->subject_name }}
                                 </h5>
                                 <p class="text-sm text-gray-600 dark:text-gray-400">
-                                    {{ $assignment->class->class_name }} - Section {{ $assignment->section->section_name }}
+                                    {{ $assignment->class->class_name }} - Stream {{ $assignment->section->section_name }}
                                 </p>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                     {{ $assignment->academicYear->year_name }} | {{ $assignment->term->term_name }}
