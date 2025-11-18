@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex-1 overflow-y-auto p-4 md:p-6">
     <div class="mb-6">
-        <a href="{{ route('events.index') }}" class="text-purple-600 hover:text-purple-700 flex items-center gap-1 mb-4">
+        <a href="{{ route('events.index') }}" class="text-[#3b9b9b] hover:text-[#2d7a7a] flex items-center gap-1 mb-4">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Events
         </a>
@@ -25,7 +25,7 @@
                            name="event_name" 
                            id="event_name" 
                            value="{{ old('event_name', $event->event_name) }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#3b9b9b] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('event_name')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -40,7 +40,7 @@
                            name="date" 
                            id="date" 
                            value="{{ old('date', $event->date->format('Y-m-d')) }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#3b9b9b] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('date')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -55,7 +55,7 @@
                            name="location" 
                            id="location" 
                            value="{{ old('location', $event->location) }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-gray-100"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#3b9b9b] dark:bg-gray-700 dark:text-gray-100"
                            required>
                     @error('location')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -69,7 +69,7 @@
                     <textarea name="description" 
                               id="description" 
                               rows="5"
-                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-gray-100"
+                              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#3b9b9b] dark:bg-gray-700 dark:text-gray-100"
                               required>{{ old('description', $event->description) }}</textarea>
                     @error('description')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -79,7 +79,7 @@
 
             <div class="flex gap-3 mt-6">
                 <button type="submit" 
-                        class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg flex items-center gap-2">
+                        class="px-6 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Update Event
                 </button>

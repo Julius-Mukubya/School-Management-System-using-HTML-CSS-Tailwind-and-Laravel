@@ -77,7 +77,7 @@
                     </div>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Highest Score</p>
-                        <p class="text-2xl font-bold text-purple-600">
+                        <p class="text-2xl font-bold text-[#3b9b9b]">
                             {{ $assessment->grades->max('marks_obtained') }}
                         </p>
                     </div>

@@ -75,8 +75,8 @@
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
-                                <span class="material-symbols-outlined text-purple-600 dark:text-purple-300">group</span>
+                            <div class="w-10 h-10 bg-[#cce9e9] dark:bg-[#1f5555] rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3]">group</span>
                             </div>
                             <div>
                                 <p class="text-xs text-gray-500 dark:text-gray-400">Target Audience</p>

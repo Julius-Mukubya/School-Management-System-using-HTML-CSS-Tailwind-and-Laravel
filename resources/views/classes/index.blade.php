@@ -5,7 +5,7 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Classes</h1>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage school classes and sections</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage school classes and streams</p>
         </div>
         <a href="{{ route('classes.create') }}" 
            class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
@@ -44,13 +44,13 @@
                 @endif
                 
                 <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="bg-[#f5ede3] dark:bg-[#7a5f3a]/20 rounded-lg p-3 text-center">
+                    <div class="rounded-lg p-3 text-center border border-gray-200 dark:border-gray-700">
                         <p class="text-2xl font-bold text-[#be9a6c] dark:text-[#be9a6c]">{{ $class->students_count }}</p>
                         <p class="text-xs text-gray-600 dark:text-gray-400">Students</p>
                     </div>
-                    <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-3 text-center">
-                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">{{ $class->sections_count }}</p>
-                        <p class="text-xs text-gray-600 dark:text-gray-400">Sections</p>
+                    <div class="rounded-lg p-3 text-center border border-gray-200 dark:border-gray-700">
+                        <p class="text-2xl font-bold text-[#3b9b9b] dark:text-[#66b3b3]">{{ $class->sections_count }}</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Streams</p>
                     </div>
                 </div>
 

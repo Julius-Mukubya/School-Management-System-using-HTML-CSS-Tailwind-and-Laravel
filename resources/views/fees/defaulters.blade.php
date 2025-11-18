@@ -188,7 +188,7 @@
                                 </a>
                                 @if($fee->student->parent_email)
                                 <a href="mailto:{{ $fee->student->parent_email }}" 
-                                   class="text-purple-600 hover:text-purple-800 dark:text-purple-400" 
+                                   class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Send Email">
                                     <span class="material-symbols-outlined text-sm">mail</span>
                                 </a>

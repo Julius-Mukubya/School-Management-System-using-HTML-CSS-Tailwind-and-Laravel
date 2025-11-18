@@ -273,9 +273,9 @@
                 </div>
             </div>
         </div>
-        <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 border border-purple-200 dark:border-purple-800">
+        <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-4 border border-[#99d6d6] dark:border-[#256565]">
             <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-3xl">school</span>
+                <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3] text-3xl">school</span>
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Classes Involved</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">

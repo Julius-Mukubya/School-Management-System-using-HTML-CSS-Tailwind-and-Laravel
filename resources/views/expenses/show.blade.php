@@ -120,7 +120,7 @@
                     @csrf
                     @method('PATCH')
                     <button type="submit" 
-                            class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg flex items-center gap-2">
+                            class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                         <span class="material-symbols-outlined text-sm">paid</span>
                         Mark as Paid
                     </button>

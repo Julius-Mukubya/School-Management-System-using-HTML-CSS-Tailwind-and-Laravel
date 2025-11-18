@@ -150,7 +150,7 @@
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
                     <p class="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
-                    <h3 class="text-2xl font-bold text-purple-600 mt-1">
+                    <h3 class="text-2xl font-bold text-[#3b9b9b] mt-1">
                         {{ $stats['total_students'] }}
                     </h3>
                 </div>

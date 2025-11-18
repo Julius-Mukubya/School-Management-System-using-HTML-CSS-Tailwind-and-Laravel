@@ -24,7 +24,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($events as $event)
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">
-            <div class="bg-gradient-to-r from-purple-600 to-purple-700 p-4 text-white">
+            <div class="bg-gradient-to-r from-[#3b9b9b] to-[#2d7a7a] p-4 text-white">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-3xl font-bold">{{ $event->date->format('d') }}</span>
                     <span class="text-sm">{{ $event->date->format('M Y') }}</span>
@@ -43,7 +43,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <a href="{{ route('events.show', $event) }}" 
-                       class="flex-1 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm rounded-lg text-center">
+                       class="flex-1 px-3 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white text-sm rounded-lg text-center">
                         View Details
                     </a>
                     <a href="{{ route('events.edit', $event) }}" 

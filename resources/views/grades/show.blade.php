@@ -124,9 +124,9 @@
                         </p>
                     </div>
 
-                    <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4 text-center">
-                        <p class="text-sm text-purple-600 dark:text-purple-400 mb-1">Percentage</p>
-                        <p class="text-3xl font-bold text-purple-700 dark:text-purple-300">
+                    <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565] rounded-lg p-4 text-center">
+                        <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3] mb-1">Percentage</p>
+                        <p class="text-3xl font-bold text-[#2d7a7a] dark:text-[#66b3b3]">
                             {{ number_format(($grade->marks_obtained / $grade->assessment->max_marks) * 100, 2) }}%
                         </p>
                     </div>

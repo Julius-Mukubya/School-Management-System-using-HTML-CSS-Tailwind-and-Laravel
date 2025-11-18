@@ -11,11 +11,11 @@
     </div>
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-        <div class="bg-gradient-to-r from-purple-600 to-purple-700 p-6 text-white">
+        <div class="bg-gradient-to-r from-[#3b9b9b] to-[#2d7a7a] p-6 text-white">
             <div class="flex items-start justify-between">
                 <div class="flex-1">
                     <h2 class="text-2xl font-bold mb-2">{{ $book->title }}</h2>
-                    <p class="text-purple-100">by {{ $book->author }}</p>
+                    <p class="text-[#cce9e9]">by {{ $book->author }}</p>
                 </div>
                 <div class="text-right">
                     @if($book->available > 0)

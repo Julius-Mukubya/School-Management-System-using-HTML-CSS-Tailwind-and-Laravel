@@ -41,7 +41,7 @@
                                 'create' => 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]',
                                 'update' => 'bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#be9a6c]',
                                 'delete' => 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-                                'login' => 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
+                                'login' => 'bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]',
                                 'logout' => 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400',
                             ];
                             $colorClass = $actionColors[$auditLog->action] ?? 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400';

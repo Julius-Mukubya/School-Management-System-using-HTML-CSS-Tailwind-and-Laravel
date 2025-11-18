@@ -63,7 +63,7 @@
             <div class="p-6">
                 <div class="flex items-start justify-between mb-3">
                     <span class="px-3 py-1 text-xs rounded-full 
-                        @if($announcement->target_audience == 'all') bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300
+                        @if($announcement->target_audience == 'all') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                         @elseif($announcement->target_audience == 'students') bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#c9a87e]
                         @elseif($announcement->target_audience == 'teachers') bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                         @else bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300

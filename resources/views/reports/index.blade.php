@@ -44,11 +44,11 @@
         <a href="{{ route('reports.financial') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
-                <div class="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
-                    <span class="material-symbols-outlined text-3xl text-purple-600 dark:text-purple-400">payments</span>
+                <div class="p-3 bg-[#cce9e9] dark:bg-[#1f5555]/30 rounded-lg">
+                    <span class="material-symbols-outlined text-3xl text-[#3b9b9b] dark:text-[#66b3b3]">payments</span>
                 </div>
             </div>
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-[#3b9b9b] dark:group-hover:text-[#66b3b3]">
                 Financial Report
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">

@@ -104,9 +104,9 @@
                             {{ $percentage }}%
                         </p>
                     </div>
-                    <div class="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                        <p class="text-sm text-purple-600 dark:text-purple-400 mb-1">Overall Grade</p>
-                        <p class="text-2xl font-bold text-purple-700 dark:text-purple-300">
+                    <div class="text-center p-4 bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg">
+                        <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3] mb-1">Overall Grade</p>
+                        <p class="text-2xl font-bold text-[#2d7a7a] dark:text-[#66b3b3]">
                             @if($percentage >= 90) A+
                             @elseif($percentage >= 80) A
                             @elseif($percentage >= 70) B+

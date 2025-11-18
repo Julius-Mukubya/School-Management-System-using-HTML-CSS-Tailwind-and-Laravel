@@ -73,6 +73,10 @@ Route::middleware(['auth'])->group(function () {
     // Classes Management Routes
     Route::resource('classes', ClassController::class);
     
+    // Streams Management Routes
+    Route::resource('sections', \App\Http\Controllers\SectionController::class);
+    Route::post('sections/bulk-create', [\App\Http\Controllers\SectionController::class, 'bulkCreate'])->name('sections.bulk-create');
+    
     // Grades (TODO)
     // Route::resource('grades', GradeController::class);
     

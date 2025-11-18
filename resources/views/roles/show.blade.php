@@ -11,12 +11,12 @@
     </div>
 
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden mb-6">
-        <div class="bg-gradient-to-r from-purple-600 to-purple-700 p-8 text-white">
+        <div class="bg-gradient-to-r from-[#3b9b9b] to-[#2d7a7a] p-8 text-white">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-3xl font-bold mb-2">{{ $role->role_name }}</h2>
                     @if($role->description)
-                    <p class="text-purple-100">{{ $role->description }}</p>
+                    <p class="text-[#cce9e9]">{{ $role->description }}</p>
                     @endif
                 </div>
             </div>
@@ -40,12 +40,12 @@
                     <p class="text-4xl font-bold text-[#be9a6c] dark:text-[#be9a6c] mb-2">{{ $role->users->count() }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Users Assigned</p>
                 </div>
-                <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
+                <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-6 text-center">
                     @if($role->role_name === 'Super Admin')
-                        <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">ALL</p>
+                        <p class="text-4xl font-bold text-[#3b9b9b] dark:text-[#66b3b3] mb-2">ALL</p>
                         <p class="text-sm text-gray-600 dark:text-gray-400">Full Access</p>
                     @else
-                        <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $role->permissions->count() }}</p>
+                        <p class="text-4xl font-bold text-[#3b9b9b] dark:text-[#66b3b3] mb-2">{{ $role->permissions->count() }}</p>
                         <p class="text-sm text-gray-600 dark:text-gray-400">Permissions</p>
                     @endif
                 </div>
@@ -57,7 +57,7 @@
 
             <div class="flex gap-3 mb-8">
                 <a href="{{ route('roles.edit', $role) }}" 
-                   class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg flex items-center gap-2">
+                   class="px-6 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Role
                 </a>
@@ -94,7 +94,7 @@
                     @foreach($groupedPermissions as $module => $modulePermissions)
                         <div>
                             <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-3 capitalize flex items-center gap-2">
-                                <span class="material-symbols-outlined text-sm text-purple-600 dark:text-purple-400">folder</span>
+                                <span class="material-symbols-outlined text-sm text-[#3b9b9b] dark:text-[#66b3b3]">folder</span>
                                 {{ $module }} ({{ $modulePermissions->count() }})
                             </h4>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">

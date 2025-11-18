@@ -34,8 +34,8 @@
                     <p class="text-4xl font-bold text-[#be9a6c] dark:text-[#be9a6c] mb-2">{{ $studentCount }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Total Students</p>
                 </div>
-                <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 text-center">
-                    <p class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">{{ $sectionCount }}</p>
+                <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-6 text-center">
+                    <p class="text-4xl font-bold text-[#3b9b9b] dark:text-[#66b3b3] mb-2">{{ $sectionCount }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Streams</p>
                 </div>
                 <div class="bg-[#e6f4f4] dark:bg-[#1f5555]/20 rounded-lg p-6 text-center">
@@ -65,14 +65,14 @@
     </div>
 
     <!-- Streams List -->
-    @if($class->Streams->count() > 0)
+    @if($class->sections && $class->sections->count() > 0)
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden mb-6">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Streams</h3>
         </div>
         <div class="p-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                @foreach($class->Streams as $section)
+                @foreach($class->sections as $section)
                 <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                     <h4 class="font-semibold text-gray-800 dark:text-gray-100">{{ $section->section_name }}</h4>
                     <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">

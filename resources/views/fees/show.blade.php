@@ -102,8 +102,8 @@
                         {{ get_setting('currency_symbol', 'UGX') }} {{ number_format($stats['total_expected']) }}
                     </h3>
                 </div>
-                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
-                    <span class="material-symbols-outlined text-purple-600 dark:text-purple-300">account_balance_wallet</span>
+                <div class="w-12 h-12 bg-[#cce9e9] dark:bg-[#1f5555] rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[#3b9b9b] dark:text-[#66b3b3]">account_balance_wallet</span>
                 </div>
             </div>
         </div>

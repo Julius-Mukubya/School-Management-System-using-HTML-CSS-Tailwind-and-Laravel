@@ -11,7 +11,7 @@
             </h2>
             @if(auth()->user()->roles->first())
                 <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                    @if(auth()->user()->hasRole('Super Admin')) bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300
+                    @if(auth()->user()->hasRole('Super Admin')) bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                     @elseif(auth()->user()->hasRole('Admin')) bg-[#e8dcc8] text-[#8e7044] dark:bg-[#7a5f3a]/30 dark:text-[#d4b894]
                     @elseif(auth()->user()->hasRole('Teacher')) bg-[#cce9e9] text-[#256565] dark:bg-[#1f5555]/30 dark:text-[#66b3b3]
                     @elseif(auth()->user()->hasRole('Student')) bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300
@@ -73,7 +73,7 @@
                         {{ number_format($stats['total_classes']) }}
                     </h3>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-purple-500">school</span>
+                <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">school</span>
             </div>
         </div>
         @endif
@@ -115,9 +115,9 @@
                     {{ $userData['low_attendance_students'] ?? 0 }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
-                <p class="text-sm text-purple-600 dark:text-purple-400">Total Users</p>
-                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+                <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Total Users</p>
+                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     {{ $userData['total_users'] ?? 0 }}
                 </h4>
             </div>
@@ -174,9 +174,9 @@
                     {{ $userData['pending_expenses'] ?? 0 }} Items
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
-                <p class="text-sm text-purple-600 dark:text-purple-400">Net (Revenue - Expenses)</p>
-                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+                <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Net (Revenue - Expenses)</p>
+                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     UGX {{ number_format(($userData['this_month_payments'] ?? 0) - ($userData['this_month_expenses'] ?? 0), 0) }}
                 </h4>
             </div>
@@ -197,9 +197,9 @@
                     {{ $userData['total_students'] ?? 0 }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
-                <p class="text-sm text-purple-600 dark:text-purple-400">Today's Classes</p>
-                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+                <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Today's Classes</p>
+                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     {{ $userData['today_classes'] ?? 0 }}
                 </h4>
             </div>
@@ -255,9 +255,9 @@
                     UGX {{ number_format($userData['this_month_expenses'] ?? 0, 0) }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
-                <p class="text-sm text-purple-600 dark:text-purple-400">Net Income</p>
-                <h4 class="text-xl font-bold text-purple-700 dark:text-purple-300 mt-1">
+            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+                <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Net Income</p>
+                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     UGX {{ number_format($userData['net_income'] ?? 0, 0) }}
                 </h4>
             </div>
