@@ -7,7 +7,7 @@
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             Back to Reports
         </a>
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Student Report</h1>
+        <div class="flex items-center justify-between"><h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Student Report</h1><a href="{{ route('reports.students.export-csv', request()->query()) }}" class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2"><span class="material-symbols-outlined text-sm">download</span>Export CSV</a></div>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">View student enrollment and demographics</p>
     </div>
 

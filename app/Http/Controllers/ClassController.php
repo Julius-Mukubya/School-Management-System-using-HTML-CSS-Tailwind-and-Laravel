@@ -19,11 +19,15 @@ class ClassController extends Controller
 
     public function create()
     {
+        abort_if(!auth()->user()->can('classes.create'), 403, 'You do not have permission to create classes.');
+        
         return view('classes.create');
     }
 
     public function store(Request $request)
     {
+        abort_if(!auth()->user()->can('classes.create'), 403, 'You do not have permission to create classes.');
+        
         $validated = $request->validate([
             'class_name' => 'required|string|max:100|unique:classes,class_name',
             'class_numeric' => 'required|integer|min:1|max:20',
@@ -47,11 +51,15 @@ class ClassController extends Controller
 
     public function edit(ClassModel $class)
     {
+        abort_if(!auth()->user()->can('classes.edit'), 403, 'You do not have permission to edit classes.');
+        
         return view('classes.edit', compact('class'));
     }
 
     public function update(Request $request, ClassModel $class)
     {
+        abort_if(!auth()->user()->can('classes.edit'), 403, 'You do not have permission to edit classes.');
+        
         $validated = $request->validate([
             'class_name' => 'required|string|max:100|unique:classes,class_name,' . $class->id,
             'class_numeric' => 'required|integer|min:1|max:20',
@@ -66,6 +74,8 @@ class ClassController extends Controller
 
     public function destroy(ClassModel $class)
     {
+        abort_if(!auth()->user()->can('classes.delete'), 403, 'You do not have permission to delete classes.');
+        
         // Check if class has students
         if ($class->students()->count() > 0) {
             return redirect()->route('classes.index')

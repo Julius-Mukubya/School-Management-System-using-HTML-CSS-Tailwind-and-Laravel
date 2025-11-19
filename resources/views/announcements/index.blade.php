@@ -8,6 +8,7 @@
             <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Announcements</h1>
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage school announcements and notices</p>
         </div>
+        @can('announcements.create')
         <div class="mt-4 md:mt-0">
             <a href="{{ route('announcements.create') }}" 
                class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
@@ -15,6 +16,7 @@
                 New Announcement
             </a>
         </div>
+        @endcan
     </div>
 
     <!-- Success Message -->
@@ -105,10 +107,13 @@
                        class="flex-1 px-3 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white text-sm rounded-lg text-center">
                         View Details
                     </a>
+                    @can('announcements.edit')
                     <a href="{{ route('announcements.edit', $announcement) }}" 
                        class="px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
                         <span class="material-symbols-outlined text-sm">edit</span>
                     </a>
+                    @endcan
+                    @can('announcements.delete')
                     <form action="{{ route('announcements.destroy', $announcement) }}" 
                           method="POST" 
                           onsubmit="return confirm('Are you sure?');">
@@ -118,6 +123,7 @@
                             <span class="material-symbols-outlined text-sm">delete</span>
                         </button>
                     </form>
+                    @endcan
                 </div>
             </div>
         </div>

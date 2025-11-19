@@ -26,11 +26,15 @@ class AnnouncementController extends Controller
 
     public function create()
     {
+        abort_if(!auth()->user()->can('announcements.create'), 403, 'You do not have permission to create announcements.');
+        
         return view('announcements.create');
     }
 
     public function store(Request $request)
     {
+        abort_if(!auth()->user()->can('announcements.create'), 403, 'You do not have permission to create announcements.');
+        
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
@@ -56,11 +60,15 @@ class AnnouncementController extends Controller
 
     public function edit(Announcement $announcement)
     {
+        abort_if(!auth()->user()->can('announcements.edit'), 403, 'You do not have permission to edit announcements.');
+        
         return view('announcements.edit', compact('announcement'));
     }
 
     public function update(Request $request, Announcement $announcement)
     {
+        abort_if(!auth()->user()->can('announcements.edit'), 403, 'You do not have permission to edit announcements.');
+        
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
@@ -79,6 +87,8 @@ class AnnouncementController extends Controller
 
     public function destroy(Announcement $announcement)
     {
+        abort_if(!auth()->user()->can('announcements.delete'), 403, 'You do not have permission to delete announcements.');
+        
         $announcement->delete();
 
         return redirect()->route('announcements.index')

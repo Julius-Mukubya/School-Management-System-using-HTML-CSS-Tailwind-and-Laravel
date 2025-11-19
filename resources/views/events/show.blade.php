@@ -49,12 +49,16 @@
                 </div>
             </div>
 
+            @if(auth()->user()->can('events.edit') || auth()->user()->can('events.delete'))
             <div class="flex gap-3 mt-8">
+                @can('events.edit')
                 <a href="{{ route('events.edit', $event) }}" 
                    class="px-6 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Event
                 </a>
+                @endcan
+                @can('events.delete')
                 <form action="{{ route('events.destroy', $event) }}" method="POST" 
                       onsubmit="return confirm('Are you sure you want to delete this event?');">
                     @csrf
@@ -65,7 +69,9 @@
                         Delete Event
                     </button>
                 </form>
+                @endcan
             </div>
+            @endif
         </div>
     </div>
 </div>

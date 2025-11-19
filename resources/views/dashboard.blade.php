@@ -32,67 +32,96 @@
     </div>
 
     <!-- Statistics Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Total Students - Show to Admin, Teacher, Bursar -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher', 'Bursar']))
-        <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
-                    <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
-                        {{ number_format($stats['total_students']) }}
-                    </h3>
+    @if(auth()->user()->hasRole('Bursar'))
+        <!-- Bursar gets 2-column layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-6 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
+                        <h3 class="text-3xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ number_format($stats['total_students']) }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-5xl text-[#be9a6c]">group</span>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-[#be9a6c]">group</span>
+            </div>
+            <div class="p-6 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
+                        <h3 class="text-3xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ $currency }} {{ $stats['total_revenue'] }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-5xl text-yellow-500">payments</span>
+                </div>
             </div>
         </div>
-        @endif
+    @else
+        <!-- Other roles get 4-column layout -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Total Students - Show to Admin, Teacher -->
+            @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher']))
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
+                        <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ number_format($stats['total_students']) }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-4xl text-[#be9a6c]">group</span>
+                </div>
+            </div>
+            @endif
 
-        <!-- Total Teachers - Show to Admin only -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
-        <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Teachers</p>
-                    <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
-                        {{ number_format($stats['total_teachers']) }}
-                    </h3>
+            <!-- Total Teachers - Show to Admin only -->
+            @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Teachers</p>
+                        <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ number_format($stats['total_teachers']) }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">co_present</span>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">co_present</span>
             </div>
-        </div>
-        @endif
+            @endif
 
-        <!-- Total Classes/Sections - Show to Admin, Teacher -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher']))
-        <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Streams</p>
-                    <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
-                        {{ number_format($stats['total_classes']) }}
-                    </h3>
+            <!-- Total Classes/Sections - Show to Admin, Teacher -->
+            @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher']))
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Streams</p>
+                        <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ number_format($stats['total_classes']) }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">school</span>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-[#3b9b9b]">school</span>
             </div>
-        </div>
-        @endif
+            @endif
 
-        <!-- Total Revenue - Show to Admin, Bursar only -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Bursar']))
-        <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
-                    <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
-                        {{ $currency }} {{ $stats['total_revenue'] }}
-                    </h3>
+            <!-- Total Revenue - Show to Admin only (not Bursar here) -->
+            @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
+                        <h3 class="text-2xl font-semibold mt-2 text-gray-800 dark:text-gray-100">
+                            {{ $currency }} {{ $stats['total_revenue'] }}
+                        </h3>
+                    </div>
+                    <span class="material-symbols-outlined text-4xl text-yellow-500">payments</span>
                 </div>
-                <span class="material-symbols-outlined text-4xl text-yellow-500">payments</span>
             </div>
+            @endif
         </div>
-        @endif
-    </div>
+    @endif
 
     <!-- Role-Specific Widgets -->
     @if(auth()->user()->hasAnyRole(['Admin', 'Super Admin', 'Principal']))
@@ -143,40 +172,40 @@
     @endif
 
     @if(auth()->user()->hasRole('Bursar'))
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-6 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
                 <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Today's Collection</p>
-                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
+                <h4 class="text-2xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     UGX {{ number_format($userData['today_payments'] ?? 0, 0) }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044]">
+            <div class="p-6 rounded-lg bg-[#f5ede3] dark:bg-[#7a5f3a]/20 border border-[#d4b894] dark:border-[#8e7044]">
                 <p class="text-sm text-[#be9a6c] dark:text-[#d4b894]">This Month Revenue</p>
-                <h4 class="text-xl font-bold text-[#a68558] dark:text-[#d4b894] mt-1">
+                <h4 class="text-2xl font-bold text-[#a68558] dark:text-[#d4b894] mt-1">
                     UGX {{ number_format($userData['this_month_payments'] ?? 0, 0) }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+            <div class="p-6 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
                 <p class="text-sm text-red-600 dark:text-red-400">Pending Fees</p>
-                <h4 class="text-xl font-bold text-red-700 dark:text-red-300 mt-1">
+                <h4 class="text-2xl font-bold text-red-700 dark:text-red-300 mt-1">
                     {{ $userData['pending_fees_count'] ?? 0 }} Students
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+            <div class="p-6 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
                 <p class="text-sm text-orange-600 dark:text-orange-400">This Month Expenses</p>
-                <h4 class="text-xl font-bold text-orange-700 dark:text-orange-300 mt-1">
+                <h4 class="text-2xl font-bold text-orange-700 dark:text-orange-300 mt-1">
                     UGX {{ number_format($userData['this_month_expenses'] ?? 0, 0) }}
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
+            <div class="p-6 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
                 <p class="text-sm text-yellow-600 dark:text-yellow-400">Pending Expenses</p>
-                <h4 class="text-xl font-bold text-yellow-700 dark:text-yellow-300 mt-1">
+                <h4 class="text-2xl font-bold text-yellow-700 dark:text-yellow-300 mt-1">
                     {{ $userData['pending_expenses'] ?? 0 }} Items
                 </h4>
             </div>
-            <div class="p-4 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
+            <div class="p-6 rounded-lg bg-[#e6f4f4] dark:bg-[#1f5555]/20 border border-[#99d6d6] dark:border-[#256565]">
                 <p class="text-sm text-[#3b9b9b] dark:text-[#66b3b3]">Net (Revenue - Expenses)</p>
-                <h4 class="text-xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
+                <h4 class="text-2xl font-bold text-[#2d7a7a] dark:text-[#66b3b3] mt-1">
                     UGX {{ number_format(($userData['this_month_payments'] ?? 0) - ($userData['this_month_expenses'] ?? 0), 0) }}
                 </h4>
             </div>
@@ -349,34 +378,52 @@
 
     <!-- Charts - Show to Admin, Teacher, Bursar -->
     @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Teacher', 'Bursar']))
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Student Enrollment Trend - Admin only -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
-        <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
-            <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">Student Enrollment Trend</h4>
-            <div style="height: 250px; position: relative;">
-                <canvas id="enrollmentChart"></canvas>
+        @if(auth()->user()->hasRole('Bursar'))
+            <!-- Bursar gets full-width chart -->
+            <div class="rounded-lg bg-white dark:bg-gray-800 p-6 shadow">
+                <h4 class="text-lg font-medium text-gray-600 dark:text-gray-300 mb-4">
+                    Fees Collection Overview
+                    @if($feesCollection['collection_percentage'] > 0)
+                        <span class="text-sm text-[#3b9b9b] dark:text-[#66b3b3] ml-2">
+                            ({{ $feesCollection['collection_percentage'] }}% collected)
+                        </span>
+                    @endif
+                </h4>
+                <div style="height: 350px; position: relative;">
+                    <canvas id="feesChart"></canvas>
+                </div>
             </div>
-        </div>
-        @endif
-
-        <!-- Fees Collection Overview - Admin, Bursar -->
-        @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin', 'Bursar']))
-        <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
-            <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">
-                Fees Collection Overview
-                @if($feesCollection['collection_percentage'] > 0)
-                    <span class="text-xs text-[#3b9b9b] dark:text-[#66b3b3] ml-2">
-                        ({{ $feesCollection['collection_percentage'] }}% collected)
-                    </span>
+        @else
+            <!-- Other roles get 2-column layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Student Enrollment Trend - Admin only -->
+                @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
+                <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
+                    <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">Student Enrollment Trend</h4>
+                    <div style="height: 250px; position: relative;">
+                        <canvas id="enrollmentChart"></canvas>
+                    </div>
+                </div>
                 @endif
-            </h4>
-            <div style="height: 250px; position: relative;">
-                <canvas id="feesChart"></canvas>
+
+                <!-- Fees Collection Overview - Admin -->
+                @if(auth()->user()->hasAnyRole(['Super Admin', 'Admin']))
+                <div class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
+                    <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4">
+                        Fees Collection Overview
+                        @if($feesCollection['collection_percentage'] > 0)
+                            <span class="text-xs text-[#3b9b9b] dark:text-[#66b3b3] ml-2">
+                                ({{ $feesCollection['collection_percentage'] }}% collected)
+                            </span>
+                        @endif
+                    </h4>
+                    <div style="height: 250px; position: relative;">
+                        <canvas id="feesChart"></canvas>
+                    </div>
+                </div>
+                @endif
             </div>
-        </div>
         @endif
-    </div>
     @endif
 
     <!-- Announcements & Quick Links -->
@@ -412,7 +459,7 @@
             <h4 class="font-medium text-gray-700 dark:text-gray-200 mb-3">Quick Links</h4>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 @can('students.view')
-                <a href="#"
+                <a href="{{ route('students.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">group</span>
                     <p class="text-sm">Students</p>
@@ -420,7 +467,7 @@
                 @endcan
 
                 @can('teachers.view')
-                <a href="#"
+                <a href="{{ route('teachers.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">co_present</span>
                     <p class="text-sm">Teachers</p>
@@ -428,7 +475,7 @@
                 @endcan
 
                 @can('fees.view')
-                <a href="#"
+                <a href="{{ route('fees.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">payments</span>
                     <p class="text-sm">Fees</p>
@@ -436,7 +483,7 @@
                 @endcan
 
                 @can('library.view')
-                <a href="#"
+                <a href="{{ route('library.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">menu_book</span>
                     <p class="text-sm">Library</p>
@@ -444,7 +491,7 @@
                 @endcan
 
                 @can('attendance.view')
-                <a href="#"
+                <a href="{{ route('attendance.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">fact_check</span>
                     <p class="text-sm">Attendance</p>
@@ -452,7 +499,7 @@
                 @endcan
 
                 @can('reports.academic')
-                <a href="#"
+                <a href="{{ route('reports.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">bar_chart</span>
                     <p class="text-sm">Reports</p>
@@ -460,20 +507,20 @@
                 @endcan
 
                 @can('settings.view')
-                <a href="#"
+                <a href="{{ route('settings.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">settings</span>
                     <p class="text-sm">Settings</p>
                 </a>
                 @endcan
 
-                <a href="#"
+                <a href="{{ route('events.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">event</span>
                     <p class="text-sm">Events</p>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('timetable.index') }}"
                     class="flex flex-col items-center gap-1 p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-[#f5ede3] dark:hover:bg-[#8e7044]/20 transition">
                     <span class="material-symbols-outlined text-[#be9a6c]">schedule</span>
                     <p class="text-sm">Timetable</p>

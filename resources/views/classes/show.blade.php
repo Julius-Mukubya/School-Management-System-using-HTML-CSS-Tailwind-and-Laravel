@@ -44,12 +44,16 @@
                 </div>
             </div>
 
+            @if(auth()->user()->can('classes.edit') || auth()->user()->can('classes.delete'))
             <div class="flex gap-3">
+                @can('classes.edit')
                 <a href="{{ route('classes.edit', $class) }}" 
                    class="px-6 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-sm">edit</span>
                     Edit Class
                 </a>
+                @endcan
+                @can('classes.delete')
                 <form action="{{ route('classes.destroy', $class) }}" method="POST" 
                       onsubmit="return confirm('Are you sure you want to delete this class? This action cannot be undone.');">
                     @csrf
@@ -60,7 +64,9 @@
                         Delete Class
                     </button>
                 </form>
+                @endcan
             </div>
+            @endif
         </div>
     </div>
 

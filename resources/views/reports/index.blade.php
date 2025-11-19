@@ -8,7 +8,8 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Attendance Report -->
+        <!-- Attendance Report - Hide from Bursar -->
+        @unless(auth()->user()->hasRole('Bursar'))
         <a href="{{ route('reports.attendance') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
@@ -23,8 +24,10 @@
                 View attendance records, statistics, and trends
             </p>
         </a>
+        @endunless
 
-        <!-- Academic Report -->
+        <!-- Academic Report - Hide from Bursar -->
+        @unless(auth()->user()->hasRole('Bursar'))
         <a href="{{ route('reports.academic') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
@@ -39,8 +42,9 @@
                 View grades, performance, and top performers
             </p>
         </a>
+        @endunless
 
-        <!-- Financial Report -->
+        <!-- Financial Report - Always visible -->
         <a href="{{ route('reports.financial') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
@@ -56,7 +60,8 @@
             </p>
         </a>
 
-        <!-- Student Report -->
+        <!-- Student Report - Hide from Bursar -->
+        @unless(auth()->user()->hasRole('Bursar'))
         <a href="{{ route('reports.students') }}" 
            class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow p-6 group">
             <div class="flex items-center justify-between mb-4">
@@ -71,6 +76,7 @@
                 View student enrollment and demographics
             </p>
         </a>
+        @endunless
     </div>
 </div>
 @endsection

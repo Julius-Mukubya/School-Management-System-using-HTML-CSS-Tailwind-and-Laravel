@@ -89,7 +89,16 @@
                 </div>
 
                 <!-- Actions -->
+                @if(auth()->user()->can('announcements.edit') || auth()->user()->can('announcements.delete'))
                 <div class="flex items-center justify-end gap-3 mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    @can('announcements.edit')
+                    <a href="{{ route('announcements.edit', $announcement) }}" 
+                       class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">edit</span>
+                        Edit
+                    </a>
+                    @endcan
+                    @can('announcements.delete')
                     <form action="{{ route('announcements.destroy', $announcement) }}" 
                           method="POST" 
                           onsubmit="return confirm('Are you sure you want to delete this announcement?');">
@@ -101,7 +110,9 @@
                             Delete
                         </button>
                     </form>
+                    @endcan
                 </div>
+                @endif
             </div>
         </div>
     </div>

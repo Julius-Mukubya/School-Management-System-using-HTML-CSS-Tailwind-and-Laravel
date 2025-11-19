@@ -175,4 +175,187 @@ class ReportController extends Controller
             'studentsByClass'
         ));
     }
+
+    // CSV Export Methods
+    public function exportStudentsCSV(Request $request)
+    {
+        $query = Student::with(['class', 'section']);
+
+        if ($request->filled('class_id')) {
+            $query->where('class_id', $request->class_id);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $students = $query->orderBy('first_name')->get();
+
+        $filename = 'students_report_' . date('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function() use ($students) {
+            $file = fopen('php://output', 'w');
+            
+            // Add CSV headers
+            fputcsv($file, ['Admission No', 'First Name', 'Last Name', 'Gender', 'Class', 'Stream', 'Date of Birth', 'Parent Contact', 'Status']);
+            
+            // Add data rows
+            foreach ($students as $student) {
+                fputcsv($file, [
+                    $student->admission_number,
+                    $student->first_name,
+                    $student->last_name,
+                    ucfirst($student->gender),
+                    $student->class->class_name ?? 'N/A',
+                    $student->section->section_name ?? 'N/A',
+                    $student->date_of_birth ?? 'N/A',
+                    $student->parent_contact,
+                    ucfirst($student->status),
+                ]);
+            }
+            
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function exportAttendanceCSV(Request $request)
+    {
+        $query = Attendance::with(['student', 'class']);
+
+        if ($request->filled('class_id')) {
+            $query->where('class_id', $request->class_id);
+        }
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('date', '>=', $request->date_from);
+        }
+
+        if ($request->filled('date_to')) {
+            $query->whereDate('date', '<=', $request->date_to);
+        }
+
+        $attendances = $query->orderBy('date', 'desc')->get();
+
+        $filename = 'attendance_report_' . date('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function() use ($attendances) {
+            $file = fopen('php://output', 'w');
+            
+            fputcsv($file, ['Date', 'Student Name', 'Admission No', 'Class', 'Status', 'Remarks']);
+            
+            foreach ($attendances as $attendance) {
+                fputcsv($file, [
+                    $attendance->date->format('Y-m-d'),
+                    $attendance->student->first_name . ' ' . $attendance->student->last_name,
+                    $attendance->student->admission_number,
+                    $attendance->class->class_name ?? 'N/A',
+                    ucfirst($attendance->status),
+                    $attendance->remarks ?? '',
+                ]);
+            }
+            
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function exportAcademicCSV(Request $request)
+    {
+        $query = Grade::with(['student.class', 'student.section', 'assessment', 'subject']);
+
+        if ($request->filled('class_id')) {
+            $query->whereHas('student', function($q) use ($request) {
+                $q->where('class_id', $request->class_id);
+            });
+        }
+
+        $grades = $query->orderBy('created_at', 'desc')->get();
+
+        $filename = 'academic_report_' . date('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function() use ($grades) {
+            $file = fopen('php://output', 'w');
+            
+            fputcsv($file, ['Student Name', 'Admission No', 'Class', 'Stream', 'Subject', 'Assessment', 'Marks Obtained', 'Total Marks', 'Percentage', 'Grade']);
+            
+            foreach ($grades as $grade) {
+                $percentage = ($grade->marks_obtained / $grade->total_marks) * 100;
+                fputcsv($file, [
+                    $grade->student->first_name . ' ' . $grade->student->last_name,
+                    $grade->student->admission_number,
+                    $grade->student->class->class_name ?? 'N/A',
+                    $grade->student->section->section_name ?? 'N/A',
+                    $grade->subject->subject_name ?? 'N/A',
+                    $grade->assessment->assessment_name ?? 'N/A',
+                    $grade->marks_obtained,
+                    $grade->total_marks,
+                    number_format($percentage, 2) . '%',
+                    $grade->grade ?? 'N/A',
+                ]);
+            }
+            
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function exportFinancialCSV(Request $request)
+    {
+        $dateFrom = $request->date_from ?? now()->startOfMonth()->toDateString();
+        $dateTo = $request->date_to ?? now()->toDateString();
+
+        $payments = Payment::with(['student', 'studentFee.feeStructure'])
+            ->when($request->filled('date_from'), fn($q) => $q->whereDate('payment_date', '>=', $dateFrom))
+            ->when($request->filled('date_to'), fn($q) => $q->whereDate('payment_date', '<=', $dateTo))
+            ->orderBy('payment_date', 'desc')
+            ->get();
+
+        $filename = 'financial_report_' . date('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function() use ($payments) {
+            $file = fopen('php://output', 'w');
+            
+            fputcsv($file, ['Date', 'Receipt No', 'Student Name', 'Admission No', 'Fee Type', 'Amount Paid', 'Payment Method']);
+            
+            foreach ($payments as $payment) {
+                fputcsv($file, [
+                    $payment->payment_date->format('Y-m-d'),
+                    $payment->receipt_number ?? 'N/A',
+                    $payment->student->first_name . ' ' . $payment->student->last_name,
+                    $payment->student->admission_number,
+                    $payment->studentFee->feeStructure->fee_name ?? 'N/A',
+                    number_format($payment->amount_paid, 0),
+                    ucfirst($payment->payment_method ?? 'N/A'),
+                ]);
+            }
+            
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
 }

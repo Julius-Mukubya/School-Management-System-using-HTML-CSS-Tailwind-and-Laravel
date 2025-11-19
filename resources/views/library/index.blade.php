@@ -9,16 +9,20 @@
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage books and track issues</p>
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
+            @can('library.issue')
             <a href="{{ route('library.issues') }}" 
                class="px-4 py-2 bg-[#be9a6c] hover:bg-[#a68558] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">library_books</span>
                 Book Issues
             </a>
+            @endcan
+            @can('library.create')
             <a href="{{ route('library.create') }}" 
                class="px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">add</span>
                 Add Book
             </a>
+            @endcan
         </div>
     </div>
 
@@ -120,11 +124,14 @@
                                    title="View">
                                     <span class="material-symbols-outlined text-sm">visibility</span>
                                 </a>
+                                @can('library.edit')
                                 <a href="{{ route('library.edit', $book) }}" 
                                    class="text-[#3b9b9b] hover:text-[#256565] dark:text-[#66b3b3]" 
                                    title="Edit">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </a>
+                                @endcan
+                                @can('library.delete')
                                 <form action="{{ route('library.destroy', $book) }}" 
                                       method="POST" 
                                       class="inline"
@@ -137,6 +144,7 @@
                                         <span class="material-symbols-outlined text-sm">delete</span>
                                     </button>
                                 </form>
+                                @endcan
                             </div>
                         </td>
                     </tr>

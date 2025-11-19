@@ -42,11 +42,19 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $user = auth()->user();
-        $this->logLogout($user);
+        
+        if ($user) {
+            $this->logLogout($user);
+        }
         
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        // Clear all cookies
+        foreach ($request->cookies as $cookie) {
+            cookie()->queue(cookie()->forget($cookie));
+        }
 
         return redirect('/login')->with('success', 'You have been logged out.');
     }

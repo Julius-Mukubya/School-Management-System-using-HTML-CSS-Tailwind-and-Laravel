@@ -7,11 +7,13 @@
             <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">School Events</h1>
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage and track school events</p>
         </div>
+        @can('events.create')
         <a href="{{ route('events.create') }}" 
            class="mt-4 md:mt-0 px-4 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white rounded-lg flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">add</span>
             Create Event
         </a>
+        @endcan
     </div>
 
     @if(session('success'))
@@ -46,10 +48,12 @@
                        class="flex-1 px-3 py-2 bg-[#3b9b9b] hover:bg-[#2d7a7a] text-white text-sm rounded-lg text-center">
                         View Details
                     </a>
+                    @can('events.edit')
                     <a href="{{ route('events.edit', $event) }}" 
                        class="px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
                         <span class="material-symbols-outlined text-sm">edit</span>
                     </a>
+                    @endcan
                 </div>
             </div>
         </div>

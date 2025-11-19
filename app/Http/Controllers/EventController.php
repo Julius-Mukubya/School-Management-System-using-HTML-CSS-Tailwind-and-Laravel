@@ -26,11 +26,15 @@ class EventController extends Controller
 
     public function create()
     {
+        abort_if(!auth()->user()->can('events.create'), 403, 'You do not have permission to create events.');
+        
         return view('events.create');
     }
 
     public function store(Request $request)
     {
+        abort_if(!auth()->user()->can('events.create'), 403, 'You do not have permission to create events.');
+        
         $validated = $request->validate([
             'event_name' => 'required|string|max:255',
             'description' => 'required|string',
@@ -54,11 +58,15 @@ class EventController extends Controller
 
     public function edit(Event $event)
     {
+        abort_if(!auth()->user()->can('events.edit'), 403, 'You do not have permission to edit events.');
+        
         return view('events.edit', compact('event'));
     }
 
     public function update(Request $request, Event $event)
     {
+        abort_if(!auth()->user()->can('events.edit'), 403, 'You do not have permission to edit events.');
+        
         $validated = $request->validate([
             'event_name' => 'required|string|max:255',
             'description' => 'required|string',
@@ -74,6 +82,8 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
+        abort_if(!auth()->user()->can('events.delete'), 403, 'You do not have permission to delete events.');
+        
         $event->delete();
 
         return redirect()->route('events.index')

@@ -12,6 +12,8 @@ class LibraryController extends Controller
 {
     public function index(Request $request)
     {
+        abort_if(!auth()->user()->can('library.view'), 403, 'You do not have permission to view library.');
+        
         $query = LibraryBook::query();
 
         if ($request->filled('search')) {
@@ -35,11 +37,15 @@ class LibraryController extends Controller
 
     public function create()
     {
+        abort_if(!auth()->user()->can('library.create'), 403, 'You do not have permission to add books.');
+        
         return view('library.create');
     }
 
     public function store(Request $request)
     {
+        abort_if(!auth()->user()->can('library.create'), 403, 'You do not have permission to add books.');
+        
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
@@ -68,11 +74,15 @@ class LibraryController extends Controller
 
     public function edit(LibraryBook $library)
     {
+        abort_if(!auth()->user()->can('library.edit'), 403, 'You do not have permission to edit books.');
+        
         return view('library.edit', compact('library'));
     }
 
     public function update(Request $request, LibraryBook $library)
     {
+        abort_if(!auth()->user()->can('library.edit'), 403, 'You do not have permission to edit books.');
+        
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
@@ -93,6 +103,8 @@ class LibraryController extends Controller
 
     public function destroy(LibraryBook $library)
     {
+        abort_if(!auth()->user()->can('library.delete'), 403, 'You do not have permission to delete books.');
+        
         if ($library->bookIssues()->where('status', 'issued')->count() > 0) {
             return back()->with('error', 'Cannot delete book with active issues!');
         }
@@ -105,6 +117,7 @@ class LibraryController extends Controller
 
     public function issues(Request $request)
     {
+        abort_if(!auth()->user()->can('library.issue'), 403, 'You do not have permission to manage book issues.');
         $query = BookIssue::with(['book', 'student']);
 
         if ($request->filled('status')) {
@@ -127,6 +140,8 @@ class LibraryController extends Controller
 
     public function issueForm()
     {
+        abort_if(!auth()->user()->can('library.issue'), 403, 'You do not have permission to issue books.');
+        
         $books = LibraryBook::where('available', '>', 0)->orderBy('title')->get();
         $students = Student::where('status', 'active')->orderBy('first_name')->get();
 
@@ -135,6 +150,7 @@ class LibraryController extends Controller
 
     public function issueBook(Request $request)
     {
+        abort_if(!auth()->user()->can('library.issue'), 403, 'You do not have permission to issue books.');
         $validated = $request->validate([
             'book_id' => 'required|exists:library_books,id',
             'student_id' => 'required|exists:students,id',
@@ -175,6 +191,8 @@ class LibraryController extends Controller
 
     public function returnBook(BookIssue $issue)
     {
+        abort_if(!auth()->user()->can('library.issue'), 403, 'You do not have permission to manage book returns.');
+        
         DB::beginTransaction();
 
         try {

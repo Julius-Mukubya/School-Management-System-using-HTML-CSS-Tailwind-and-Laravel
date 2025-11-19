@@ -57,7 +57,7 @@
             @endcan
 
             <!-- Streams -->
-            @can('classes.view')
+            @can('sections.view')
             <li>
                 <a href="{{ route('sections.index') }}" 
                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition {{ request()->routeIs('sections.*') ? 'bg-[#f5ede3] dark:bg-[#7a5f3a]/30 text-[#be9a6c] dark:text-[#d4b894]' : '' }}">

@@ -10,6 +10,8 @@ class SectionController extends Controller
 {
     public function index()
     {
+        abort_if(!auth()->user()->can('sections.view'), 403, 'You do not have permission to view streams.');
+        
         $sections = Section::with('class')->orderBy('class_id')->orderBy('section_name')->get();
         $classes = ClassModel::orderBy('level')->get();
         
@@ -18,12 +20,16 @@ class SectionController extends Controller
 
     public function create()
     {
+        abort_if(!auth()->user()->can('sections.create'), 403, 'You do not have permission to create streams.');
+        
         $classes = ClassModel::orderBy('level')->get();
         return view('sections.create', compact('classes'));
     }
 
     public function store(Request $request)
     {
+        abort_if(!auth()->user()->can('sections.create'), 403, 'You do not have permission to create streams.');
+        
         $validated = $request->validate([
             'class_id' => 'required|exists:classes,id',
             'section_name' => 'required|string|max:50',
@@ -47,12 +53,16 @@ class SectionController extends Controller
 
     public function edit(Section $section)
     {
+        abort_if(!auth()->user()->can('sections.edit'), 403, 'You do not have permission to edit streams.');
+        
         $classes = ClassModel::orderBy('level')->get();
         return view('sections.edit', compact('section', 'classes'));
     }
 
     public function update(Request $request, Section $section)
     {
+        abort_if(!auth()->user()->can('sections.edit'), 403, 'You do not have permission to edit streams.');
+        
         $validated = $request->validate([
             'class_id' => 'required|exists:classes,id',
             'section_name' => 'required|string|max:50',
@@ -77,6 +87,8 @@ class SectionController extends Controller
 
     public function destroy(Section $section)
     {
+        abort_if(!auth()->user()->can('sections.delete'), 403, 'You do not have permission to delete streams.');
+        
         // Check if section has students
         if ($section->students()->count() > 0) {
             return back()->with('error', 'Cannot delete stream with assigned students. Please reassign students first.');
@@ -89,6 +101,7 @@ class SectionController extends Controller
 
     public function bulkCreate(Request $request)
     {
+        abort_if(!auth()->user()->can('sections.create'), 403, 'You do not have permission to create streams.');
         $validated = $request->validate([
             'class_id' => 'required|exists:classes,id',
             'streams' => 'required|array|min:1',

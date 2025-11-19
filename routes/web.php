@@ -60,7 +60,7 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])
     ->name('password.update');
 
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'prevent.back'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
@@ -102,6 +102,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports/academic', [ReportController::class, 'academic'])->name('reports.academic');
     Route::get('/reports/financial', [ReportController::class, 'financial'])->name('reports.financial');
     Route::get('/reports/students', [ReportController::class, 'students'])->name('reports.students');
+    
+    // CSV Export Routes
+    Route::get('/reports/students/export-csv', [ReportController::class, 'exportStudentsCSV'])->name('reports.students.export-csv');
+    Route::get('/reports/attendance/export-csv', [ReportController::class, 'exportAttendanceCSV'])->name('reports.attendance.export-csv');
+    Route::get('/reports/academic/export-csv', [ReportController::class, 'exportAcademicCSV'])->name('reports.academic.export-csv');
+    Route::get('/reports/financial/export-csv', [ReportController::class, 'exportFinancialCSV'])->name('reports.financial.export-csv');
     
     // Settings Routes
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
