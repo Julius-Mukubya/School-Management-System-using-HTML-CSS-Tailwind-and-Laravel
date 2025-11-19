@@ -87,5 +87,22 @@
                 passwordIcon.textContent = 'visibility';
             }
         }
+
+        // Prevent back button after logout
+        (function() {
+            if (window.history && window.history.pushState) {
+                window.history.pushState('forward', null, window.location.href);
+                window.onpopstate = function() {
+                    window.history.pushState('forward', null, window.location.href);
+                };
+            }
+        })();
+
+        // Clear browser cache
+        window.onload = function() {
+            if (performance.navigation.type === 2) {
+                window.location.reload();
+            }
+        };
     </script>
 </x-guest-layout>

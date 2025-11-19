@@ -16,7 +16,12 @@ class AuthController extends Controller
     // Show login page
     public function showLoginForm()
     {
-        return view('auth.login'); // your login blade file name
+        // Prevent caching of login page
+        return response()
+            ->view('auth.login')
+            ->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', 'Sat, 01 Jan 1990 00:00:00 GMT');
     }
 
     // Handle login
@@ -56,7 +61,11 @@ class AuthController extends Controller
             cookie()->queue(cookie()->forget($cookie));
         }
 
-        return redirect('/login')->with('success', 'You have been logged out.');
+        return redirect('/login')
+            ->with('success', 'You have been logged out.')
+            ->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', 'Sat, 01 Jan 1990 00:00:00 GMT');
     }
 
     // Send password reset link

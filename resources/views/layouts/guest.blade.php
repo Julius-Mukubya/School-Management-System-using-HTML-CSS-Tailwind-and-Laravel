@@ -3,6 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <title>{{ config('app.name', 'Uganda Martyrs High School Kiboga') }} - Login</title>
 
     <!-- Fonts -->
@@ -88,15 +91,8 @@
         <!-- Right Side - Login Form (50% width) -->
         <div class="w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 bg-white dark:bg-gray-800">
             <div class="mx-auto w-full max-w-sm lg:w-96">
-                <!-- Dark Mode Toggle -->
-                <div class="flex justify-end mb-8">
-                    <button id="darkModeToggle" class="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 transition-all">
-                        <span class="material-symbols-outlined" id="darkModeIcon">dark_mode</span>
-                    </button>
-                </div>
-
                 <!-- Logo -->
-                <div class="flex items-center justify-center mb-8">
+                <div class="flex items-center justify-center mb-8 mt-8">
                     <img src="{{ asset('images/logo.png') }}" alt="School Logo" class="h-20 w-auto">
                 </div>
 
@@ -112,26 +108,6 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const darkModeToggle = document.getElementById('darkModeToggle');
-            const darkModeIcon = document.getElementById('darkModeIcon');
-            const html = document.documentElement;
-            
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            
-            if (currentTheme === 'dark') {
-                html.classList.add('dark');
-                darkModeIcon.textContent = 'light_mode';
-            }
-            
-            darkModeToggle.addEventListener('click', function() {
-                html.classList.toggle('dark');
-                const isDark = html.classList.contains('dark');
-                localStorage.setItem('theme', isDark ? 'dark' : 'light');
-                darkModeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-            });
-        });
-    </script>
+
 </body>
 </html>

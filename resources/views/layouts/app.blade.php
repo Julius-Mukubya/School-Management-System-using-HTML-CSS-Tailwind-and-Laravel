@@ -4,6 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <title>School Management Dashboard</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -79,9 +82,9 @@
                         id="dark-mode-icon">dark_mode</span>
                 </button>
                 <!-- Notifications -->
-                <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <a href="{{ route('announcements.index') }}" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="View Announcements">
                     <span class="material-symbols-outlined text-gray-700 dark:text-gray-200">notifications</span>
-                </button>
+                </a>
                 <!-- User Profile -->
                 <a href="{{ route('profile.show') }}" class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                     <div class="w-8 h-8 rounded-full bg-[#be9a6c] flex items-center justify-center">
@@ -135,6 +138,23 @@
         localStorage.setItem("theme", isDark ? "dark" : "light");
         darkModeIcon.textContent = isDark ? "light_mode" : "dark_mode";
     });
+
+    // Prevent back button to login after authentication
+    @auth
+    (function() {
+        window.history.forward();
+        function noBack() {
+            window.history.forward();
+        }
+        window.onload = noBack;
+        window.onpageshow = function(evt) {
+            if (evt.persisted) noBack();
+        };
+        window.onunload = function() {
+            void(0);
+        };
+    })();
+    @endauth
     </script>
 
     @stack('scripts')

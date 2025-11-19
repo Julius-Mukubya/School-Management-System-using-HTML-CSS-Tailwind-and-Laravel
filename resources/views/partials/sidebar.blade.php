@@ -229,8 +229,8 @@
     <!-- User Info at Bottom -->
     <div class="p-4 border-t border-gray-200 dark:border-gray-700">
         <a href="{{ route('profile.show') }}" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition mb-2">
-            <div class="w-10 h-10 rounded-full bg-[#f5ede3]0 flex items-center justify-center">
-                <span class="text-white font-semibold">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#be9a6c] to-[#a68558] flex items-center justify-center shadow-md">
+                <span class="text-white font-bold text-lg">
                     {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
                 </span>
             </div>
