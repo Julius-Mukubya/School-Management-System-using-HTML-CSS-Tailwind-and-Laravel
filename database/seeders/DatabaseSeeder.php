@@ -26,30 +26,71 @@ class DatabaseSeeder extends Seeder
         $this->command->newLine();
 
          $this->call([
+            // Core system setup
             RoleSeeder::class,
             PermissionSeeder::class,
-            UserSeeder::class,
+            SettingSeeder::class,
+            
+            // Academic structure
             AcademicYearSeeder::class,
             TermSeeder::class,
             ClassSeeder::class,
             SectionSeeder::class,
             SubjectSeeder::class,
-            SettingSeeder::class,
+            
+            // Users and staff
+            UserSeeder::class,
+            TeacherSeeder::class,
+            StudentSeeder::class,
+            ParentGuardianSeeder::class,
+            
+            // Fee management
+            FeeStructureSeeder::class,
+            StudentFeeSeeder::class,
+            PaymentSeeder::class,
+            
+            // Academic operations
+            ClassAssignmentSeeder::class,
+            AssessmentSeeder::class,
+            GradeSeeder::class,
+            TimetableSeeder::class,
+            AttendanceSeeder::class,
+            
+            // Library
+            LibraryBookSeeder::class,
+            BookIssueSeeder::class,
+            
+            // Communications and events
+            AnnouncementSeeder::class,
+            EventSeeder::class,
+            ExpenseSeeder::class,
         ]);
 
         $this->command->newLine();
         $this->command->info('🎉 All seeders completed successfully!');
         $this->command->newLine();
         $this->command->info('📊 Database Summary:');
-        $this->command->info('   - 9 Roles created');
-        $this->command->info('   - 55+ Permissions created');
-        $this->command->info('   - 7 Default users created');
-        $this->command->info('   - 2 Academic years created');
-        $this->command->info('   - 3 Terms created');
-        $this->command->info('   - 14 Classes created');
-        $this->command->info('   - 42 Sections created');
-        $this->command->info('   - 18 Subjects created');
-        $this->command->info('   - 35+ System settings created');
+        $this->command->info('   - Roles & Permissions configured');
+        $this->command->info('   - Academic structure created (Classes, Sections, Subjects)');
+        $this->command->info('   - Users: Admin, Teachers, Students with accounts');
+        $this->command->info('   - Parent/Guardian records linked to students');
+        $this->command->info('   - Fee structures and payment records');
+        $this->command->info('   - Class assignments and timetables');
+        $this->command->info('   - Assessments and grades');
+        $this->command->info('   - Attendance records (last 30 days)');
+        $this->command->info('   - Library books and issue records');
+        $this->command->info('   - Announcements, events, and expenses');
+        $this->command->newLine();
+        $this->command->info('🔑 Default Login Credentials (Password: password123):');
+        $this->command->info('   Super Admin: superadmin@school.com');
+        $this->command->info('   Admin: admin@school.com');
+        $this->command->info('   Principal: principal@school.com');
+        $this->command->info('   Bursar: bursar@school.com');
+        $this->command->info('   Teacher: teacher1@school.com');
+        $this->command->info('   Librarian: librarian@school.com');
+        $this->command->info('   Accountant: accountant@school.com');
+        $this->command->info('   Students: [firstname].[lastname][number]@student.school.com');
+        $this->command->info('   Teachers: [firstname].[lastname]@teacher.school.com');
 
     }
 }

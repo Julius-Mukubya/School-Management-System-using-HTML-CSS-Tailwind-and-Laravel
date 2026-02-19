@@ -16,7 +16,7 @@ class SettingSeeder extends Seeder
     {
         $settings = [
             // School Information
-            ['setting_key' => 'school_name', 'setting_value' => 'ABC International School', 'setting_type' => 'text', 'description' => 'School Name'],
+            ['setting_key' => 'school_name', 'setting_value' => 'Uganda Martyrs High School Kiboga', 'setting_type' => 'text', 'description' => 'School Name'],
             ['setting_key' => 'school_address', 'setting_value' => '123 Education Street, Kampala, Uganda', 'setting_type' => 'text', 'description' => 'School Address'],
             ['setting_key' => 'school_phone', 'setting_value' => '+256-700-000000', 'setting_type' => 'text', 'description' => 'School Phone Number'],
             ['setting_key' => 'school_email', 'setting_value' => 'info@abcschool.com', 'setting_type' => 'text', 'description' => 'School Email'],
